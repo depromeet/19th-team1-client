@@ -15,6 +15,8 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:e2e": "pnpm --filter @team1/web test:e2e",
+    "test:hooks": "node --test \"scripts/**/*.test.mjs\"",
+    "sync:skills": "node scripts/sync-skills.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
