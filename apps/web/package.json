@@ -9,7 +9,8 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "tokens": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/styles/tokens/build-tokens.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",
