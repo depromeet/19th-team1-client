@@ -14,7 +14,7 @@ Expo 앱 안에 Next.js 웹을 웹뷰로 띄우는 pnpm 모노레포다. 서버(
 | `packages/shared`        | 웹과 앱이 함께 쓰는 코드                                                  |
 | `packages/eslint-config` | 공용 ESLint 설정                                                          |
 | `scripts/agent-hooks`    | 위험 명령 막기 훅 (Claude · Codex 공통)                                   |
-| `.agents/skills`         | 스킬 정본 (`.claude/skills` 는 이 폴더를 가리키는 링크)                   |
+| `.agents/skills`         | 스킬 정본 (`.claude/skills` 는 커밋 때 자동으로 맞춰지는 복사본)          |
 
 웹 스택: Tailwind 4 · TanStack Query 5 · Zod 4 · React Hook Form 7 · Vitest + Testing Library · Playwright.
 전역 상태 스토어는 두지 않는다 (`useState` · URL 파라미터 · Context).

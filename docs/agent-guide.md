@@ -36,7 +36,7 @@ Claude Code 와 Codex 로 이 레포를 작업할 때 무엇이 자동으로 걸
 
 ### Windows
 
-`.claude/skills` 는 `.agents/skills` 를 가리키는 심볼릭 링크다. Windows 에서는 `git config core.symlinks true` 와 개발자 모드가 필요하다.
+`.claude/skills` 는 `.agents/skills` 의 복사본이다(링크는 Windows 기본 설정에서 받아지지 않는다). 정본만 고치면 커밋 때 복사본이 맞춰지고, 어긋나면 `pnpm test:hooks`(CI)가 실패한다. 직접 맞출 때는 `pnpm sync:skills`.
 안 되면 알려 주세요 — 복사본 방식으로 바꾼다.
 
 ## 자동으로 걸리는 것 — 위험 명령 막기 (`scripts/agent-hooks/guard.mjs`)
@@ -93,5 +93,5 @@ Claude Code 와 Codex 로 이 레포를 작업할 때 무엇이 자동으로 걸
 
 - 훅을 고치면 `pnpm test:hooks` 로 시험한다. 걸려야 하는 명령과 걸리면 안 되는 명령을 짝으로 더한다. CI 도 같은 시험을 돈다.
 - 막기를 더할 때는 "어기면 팀원이 피해를 보는가"를 먼저 본다. 자기 작업만 잃는 명령은 넣지 않는다.
-- 스킬은 `.agents/skills/` 만 고친다 (`.claude/skills` 는 링크).
+- 스킬은 `.agents/skills/` 만 고친다 (`.claude/skills` 는 복사본 — 커밋 때 맞춰진다).
 - 훅을 바꾼 PR 은 Codex 사용자에게 다시 승인해야 한다고 알린다.

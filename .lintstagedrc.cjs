@@ -33,5 +33,21 @@ module.exports = {
   './*.{js,mjs,cjs}': 'prettier --write',
   // 슬래시 없는 글롭은 모든 폴더의 파일과 맞는다 — JS·TS 확장자를 넣으면 위 eslint 작업과
   // 같은 파일을 동시에 고치게 되므로 여기엔 넣지 않는다
-  '*.{json,md,yaml,yml,css}': 'prettier --write',
+  // 스킬 정본(.agents/skills)이 바뀌면 포맷한 뒤 복사본(.claude/skills)을 맞춰 같은 커밋에 넣는다.
+  // 포맷과 복사를 한 작업 안에서 차례로 돌려야 포맷 전 내용이 복사되지 않는다
+  '*.{json,md,yaml,yml,css}': (files) => {
+    const skills = files.some((file) =>
+      path
+        .relative(__dirname, file)
+        .split(path.sep)
+        .join('/')
+        .startsWith('.agents/skills/'),
+    );
+    return [
+      `prettier --write ${quote(files)}`,
+      ...(skills
+        ? ['node scripts/sync-skills.mjs', 'git add .claude/skills']
+        : []),
+    ];
+  },
 };
