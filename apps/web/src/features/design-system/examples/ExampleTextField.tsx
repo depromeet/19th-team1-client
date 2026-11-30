@@ -36,10 +36,11 @@ export function ExampleTextField({
         className={cn(
           'h-dimension-48 rounded-12 border border-gray-200 bg-white px-16 typo-body-1-normal-regular text-gray-900',
           'placeholder:text-gray-400',
-          'focus-visible:border-gray-900 focus-visible:outline-none',
           'disabled:bg-surface-disable-primary disabled:text-foreground-disable-primary',
-          hasError &&
-            'border-line-negative-strong focus-visible:border-line-negative-strong focus-visible:outline-4 focus-visible:outline-line-negative-focus',
+          // 포커스 표시 — 기본은 테두리색, 오류는 오류 포커스 링. outline-none 과 링을 같이 걸면 링이 사라져 상태별로 나눈다
+          hasError
+            ? 'border-line-negative-strong focus-visible:outline-4 focus-visible:outline-line-negative-focus'
+            : 'focus-visible:border-gray-900 focus-visible:outline-none',
           className,
         )}
         {...props}
