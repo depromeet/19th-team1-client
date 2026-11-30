@@ -1,0 +1,2462 @@
+{
+  "source": {
+    "file": "Depromeet19 Design System",
+    "exportedAt": "2026-11-30T09:45:49.573Z"
+  },
+  "collections": [
+    {
+      "name": "Color",
+      "modes": [
+        "Value"
+      ],
+      "defaultMode": "Value",
+      "variables": [
+        {
+          "name": "black",
+          "type": "COLOR",
+          "values": {
+            "Value": "#000000"
+          },
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-black)"
+          }
+        },
+        {
+          "name": "white",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFFFFF"
+          },
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-white)"
+          }
+        },
+        {
+          "name": "gray/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#0F0F10"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-950)"
+          }
+        },
+        {
+          "name": "gray/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#171719"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-900)"
+          }
+        },
+        {
+          "name": "gray/850",
+          "type": "COLOR",
+          "values": {
+            "Value": "#1B1C1E"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-850)"
+          }
+        },
+        {
+          "name": "gray/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#2E2F33"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-800)"
+          }
+        },
+        {
+          "name": "gray/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#37383C"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-700)"
+          }
+        },
+        {
+          "name": "gray/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#5A5C63"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-600)"
+          }
+        },
+        {
+          "name": "gray/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#70737C"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-500)"
+          }
+        },
+        {
+          "name": "gray/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#989BA2"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-400)"
+          }
+        },
+        {
+          "name": "gray/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#AEB0B6"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-300)"
+          }
+        },
+        {
+          "name": "gray/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#C2C4C8"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-200)"
+          }
+        },
+        {
+          "name": "gray/150",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E1E2E4"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-150)"
+          }
+        },
+        {
+          "name": "gray/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#EAEBEC"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-100)"
+          }
+        },
+        {
+          "name": "gray/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F4F4F5"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-50)"
+          }
+        },
+        {
+          "name": "gray/0",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F7F7F8"
+          },
+          "description": "Gray (main neutral)",
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--color-gray-0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scale",
+      "modes": [
+        "Value"
+      ],
+      "defaultMode": "Value",
+      "variables": [
+        {
+          "name": "opacity/0",
+          "type": "FLOAT",
+          "values": {
+            "Value": 0
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-0)"
+          }
+        },
+        {
+          "name": "opacity/5",
+          "type": "FLOAT",
+          "values": {
+            "Value": 5
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-5)"
+          }
+        },
+        {
+          "name": "opacity/8",
+          "type": "FLOAT",
+          "values": {
+            "Value": 8
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-8)"
+          }
+        },
+        {
+          "name": "opacity/12",
+          "type": "FLOAT",
+          "values": {
+            "Value": 12
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-12)"
+          }
+        },
+        {
+          "name": "opacity/16",
+          "type": "FLOAT",
+          "values": {
+            "Value": 16
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-16)"
+          }
+        },
+        {
+          "name": "opacity/22",
+          "type": "FLOAT",
+          "values": {
+            "Value": 22
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-22)"
+          }
+        },
+        {
+          "name": "opacity/28",
+          "type": "FLOAT",
+          "values": {
+            "Value": 28
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-28)"
+          }
+        },
+        {
+          "name": "opacity/35",
+          "type": "FLOAT",
+          "values": {
+            "Value": 35
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-35)"
+          }
+        },
+        {
+          "name": "opacity/43",
+          "type": "FLOAT",
+          "values": {
+            "Value": 43
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-43)"
+          }
+        },
+        {
+          "name": "opacity/52",
+          "type": "FLOAT",
+          "values": {
+            "Value": 52
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-52)"
+          }
+        },
+        {
+          "name": "opacity/61",
+          "type": "FLOAT",
+          "values": {
+            "Value": 61
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-61)"
+          }
+        },
+        {
+          "name": "opacity/74",
+          "type": "FLOAT",
+          "values": {
+            "Value": 74
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-74)"
+          }
+        },
+        {
+          "name": "opacity/88",
+          "type": "FLOAT",
+          "values": {
+            "Value": 88
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-88)"
+          }
+        },
+        {
+          "name": "opacity/97",
+          "type": "FLOAT",
+          "values": {
+            "Value": 97
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-97)"
+          }
+        },
+        {
+          "name": "opacity/100",
+          "type": "FLOAT",
+          "values": {
+            "Value": 100
+          },
+          "scopes": [
+            "OPACITY"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--opacity-100)"
+          }
+        },
+        {
+          "name": "spacing/0_5",
+          "type": "FLOAT",
+          "values": {
+            "Value": 0.5
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-0_5)"
+          }
+        },
+        {
+          "name": "spacing/0",
+          "type": "FLOAT",
+          "values": {
+            "Value": 0
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-0)"
+          }
+        },
+        {
+          "name": "spacing/2",
+          "type": "FLOAT",
+          "values": {
+            "Value": 2
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-2)"
+          }
+        },
+        {
+          "name": "spacing/4",
+          "type": "FLOAT",
+          "values": {
+            "Value": 4
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-4)"
+          }
+        },
+        {
+          "name": "spacing/6",
+          "type": "FLOAT",
+          "values": {
+            "Value": 6
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-6)"
+          }
+        },
+        {
+          "name": "spacing/8",
+          "type": "FLOAT",
+          "values": {
+            "Value": 8
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-8)"
+          }
+        },
+        {
+          "name": "spacing/10",
+          "type": "FLOAT",
+          "values": {
+            "Value": 10
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-10)"
+          }
+        },
+        {
+          "name": "spacing/12",
+          "type": "FLOAT",
+          "values": {
+            "Value": 12
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-12)"
+          }
+        },
+        {
+          "name": "spacing/14",
+          "type": "FLOAT",
+          "values": {
+            "Value": 14
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-14)"
+          }
+        },
+        {
+          "name": "spacing/16",
+          "type": "FLOAT",
+          "values": {
+            "Value": 16
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-16)"
+          }
+        },
+        {
+          "name": "spacing/20",
+          "type": "FLOAT",
+          "values": {
+            "Value": 20
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-20)"
+          }
+        },
+        {
+          "name": "spacing/24",
+          "type": "FLOAT",
+          "values": {
+            "Value": 24
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-24)"
+          }
+        },
+        {
+          "name": "spacing/32",
+          "type": "FLOAT",
+          "values": {
+            "Value": 32
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-32)"
+          }
+        },
+        {
+          "name": "spacing/40",
+          "type": "FLOAT",
+          "values": {
+            "Value": 40
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-40)"
+          }
+        },
+        {
+          "name": "spacing/48",
+          "type": "FLOAT",
+          "values": {
+            "Value": 48
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-48)"
+          }
+        },
+        {
+          "name": "spacing/56",
+          "type": "FLOAT",
+          "values": {
+            "Value": 56
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-56)"
+          }
+        },
+        {
+          "name": "spacing/64",
+          "type": "FLOAT",
+          "values": {
+            "Value": 64
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-64)"
+          }
+        },
+        {
+          "name": "spacing/72",
+          "type": "FLOAT",
+          "values": {
+            "Value": 72
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-72)"
+          }
+        },
+        {
+          "name": "spacing/80",
+          "type": "FLOAT",
+          "values": {
+            "Value": 80
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--spacing-80)"
+          }
+        },
+        {
+          "name": "radius/0",
+          "type": "FLOAT",
+          "values": {
+            "Value": 0
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-0)"
+          }
+        },
+        {
+          "name": "radius/4",
+          "type": "FLOAT",
+          "values": {
+            "Value": 4
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-4)"
+          }
+        },
+        {
+          "name": "radius/8",
+          "type": "FLOAT",
+          "values": {
+            "Value": 8
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-8)"
+          }
+        },
+        {
+          "name": "radius/12",
+          "type": "FLOAT",
+          "values": {
+            "Value": 12
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-12)"
+          }
+        },
+        {
+          "name": "radius/16",
+          "type": "FLOAT",
+          "values": {
+            "Value": 16
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-16)"
+          }
+        },
+        {
+          "name": "radius/20",
+          "type": "FLOAT",
+          "values": {
+            "Value": 20
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-20)"
+          }
+        },
+        {
+          "name": "radius/24",
+          "type": "FLOAT",
+          "values": {
+            "Value": 24
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-24)"
+          }
+        },
+        {
+          "name": "radius/28",
+          "type": "FLOAT",
+          "values": {
+            "Value": 28
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-28)"
+          }
+        },
+        {
+          "name": "radius/32",
+          "type": "FLOAT",
+          "values": {
+            "Value": 32
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-32)"
+          }
+        },
+        {
+          "name": "radius/full",
+          "type": "FLOAT",
+          "values": {
+            "Value": 9999
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-full)"
+          }
+        },
+        {
+          "name": "dimension/12",
+          "type": "FLOAT",
+          "values": {
+            "Value": 12
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-12)"
+          }
+        },
+        {
+          "name": "dimension/14",
+          "type": "FLOAT",
+          "values": {
+            "Value": 14
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-14)"
+          }
+        },
+        {
+          "name": "dimension/16",
+          "type": "FLOAT",
+          "values": {
+            "Value": 16
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-16)"
+          }
+        },
+        {
+          "name": "dimension/18",
+          "type": "FLOAT",
+          "values": {
+            "Value": 18
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-18)"
+          }
+        },
+        {
+          "name": "dimension/20",
+          "type": "FLOAT",
+          "values": {
+            "Value": 20
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-20)"
+          }
+        },
+        {
+          "name": "dimension/24",
+          "type": "FLOAT",
+          "values": {
+            "Value": 24
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-24)"
+          }
+        },
+        {
+          "name": "dimension/28",
+          "type": "FLOAT",
+          "values": {
+            "Value": 28
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-28)"
+          }
+        },
+        {
+          "name": "dimension/32",
+          "type": "FLOAT",
+          "values": {
+            "Value": 32
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-32)"
+          }
+        },
+        {
+          "name": "dimension/36",
+          "type": "FLOAT",
+          "values": {
+            "Value": 36
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-36)"
+          }
+        },
+        {
+          "name": "dimension/40",
+          "type": "FLOAT",
+          "values": {
+            "Value": 40
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-40)"
+          }
+        },
+        {
+          "name": "dimension/48",
+          "type": "FLOAT",
+          "values": {
+            "Value": 48
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-48)"
+          }
+        },
+        {
+          "name": "dimension/56",
+          "type": "FLOAT",
+          "values": {
+            "Value": 56
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-56)"
+          }
+        },
+        {
+          "name": "dimension/64",
+          "type": "FLOAT",
+          "values": {
+            "Value": 64
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--dimension-64)"
+          }
+        },
+        {
+          "name": "grid/gutter",
+          "type": "FLOAT",
+          "values": {
+            "Value": 12
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        },
+        {
+          "name": "grid/margin-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Value": 20
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--grid-margin-mobile)"
+          }
+        },
+        {
+          "name": "grid/columns-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Value": 4
+          },
+          "scopes": [],
+          "codeSyntax": {
+            "WEB": "var(--grid-columns-mobile)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Status",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "defaultMode": "Light",
+      "variables": [
+        {
+          "name": "foreground/positive/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#00BF40",
+            "Dark": "#1ED45A"
+          },
+          "description": "긍정적인 상태를 전경 요소로 표현할 때 사용해요. · Light: #00BF40 · Dark: #1ED45A",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-foreground-positive-primary)"
+          }
+        },
+        {
+          "name": "foreground/cautionary/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF9200",
+            "Dark": "#FFA938"
+          },
+          "description": "주의가 필요한 상태를 전경 요소로 표현할 때 사용해요. · Light: #FF9200 · Dark: #FFA938",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-foreground-cautionary-primary)"
+          }
+        },
+        {
+          "name": "foreground/negative/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF4242",
+            "Dark": "#FF6363"
+          },
+          "description": "부정적인 상태나 오류를 전경 요소로 표현할 때 사용해요. · Light: #FF4242 · Dark: #FF6363",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-foreground-negative-primary)"
+          }
+        },
+        {
+          "name": "foreground/negative/strong",
+          "type": "COLOR",
+          "values": {
+            "Light": "#E52222",
+            "Dark": "#FF6363"
+          },
+          "description": "더 강한 대비가 필요한 부정·오류 전경이에요. · Light: #E52222 · Dark: #FF6363",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-foreground-negative-strong)"
+          }
+        },
+        {
+          "name": "foreground/disable/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#37383C29",
+            "Dark": "#989BA229"
+          },
+          "description": "상호작용이 불가능한 비활성 상태의 전경 요소예요. · Light: #37383C 16% · Dark: #989BA2 16%",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-foreground-disable-primary)"
+          }
+        },
+        {
+          "name": "foreground/inactive/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color:gray/400"
+            },
+            "Dark": {
+              "alias": "Color:gray/600"
+            }
+          },
+          "description": "선택되지 않았거나 활성화되지 않은 상태의 전경 요소예요. · Light: gray/400 · Dark: gray/600",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-foreground-inactive-primary)"
+          }
+        },
+        {
+          "name": "surface/positive/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#00BF4014",
+            "Dark": "#1ED45A14"
+          },
+          "description": "긍정 상태의 배경면이에요. · Light: #00BF40 8% · Dark: #1ED45A 8%",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-surface-positive-primary)"
+          }
+        },
+        {
+          "name": "surface/cautionary/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF920014",
+            "Dark": "#FFA93814"
+          },
+          "description": "주의 상태의 배경면이에요. · Light: #FF9200 8% · Dark: #FFA938 8%",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-surface-cautionary-primary)"
+          }
+        },
+        {
+          "name": "surface/negative/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF424214",
+            "Dark": "#FF636314"
+          },
+          "description": "부정·오류 상태의 배경면이에요. · Light: #FF4242 8% · Dark: #FF6363 8%",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-surface-negative-primary)"
+          }
+        },
+        {
+          "name": "surface/negative/strong",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF42421F",
+            "Dark": "#FF636338"
+          },
+          "description": "더 강조된 부정·오류 배경면이에요. · Light: #FF4242 12% · Dark: #FF6363 22%",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-surface-negative-strong)"
+          }
+        },
+        {
+          "name": "surface/disable/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color:gray/50"
+            },
+            "Dark": {
+              "alias": "Color:gray/800"
+            }
+          },
+          "description": "비활성 상태의 배경면이에요. · Light: gray/50 · Dark: gray/800",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-surface-disable-primary)"
+          }
+        },
+        {
+          "name": "line/positive/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#00BF406E",
+            "Dark": "#1ED45A6E"
+          },
+          "description": "긍정 상태의 테두리예요. · Light: #00BF40 43% · Dark: #1ED45A 43%",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-line-positive-primary)"
+          }
+        },
+        {
+          "name": "line/cautionary/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF92006E",
+            "Dark": "#FFA9386E"
+          },
+          "description": "주의 상태의 테두리예요. · Light: #FF9200 43% · Dark: #FFA938 43%",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-line-cautionary-primary)"
+          }
+        },
+        {
+          "name": "line/negative/primary",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF42426E",
+            "Dark": "#FF63636E"
+          },
+          "description": "부정·오류 상태의 테두리예요. · Light: #FF4242 43% · Dark: #FF6363 43%",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-line-negative-primary)"
+          }
+        },
+        {
+          "name": "line/negative/strong",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF424285",
+            "Dark": "#FF636385"
+          },
+          "description": "더 강조된 부정·오류 테두리예요. · Light: #FF4242 52% · Dark: #FF6363 52%",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-line-negative-strong)"
+          }
+        },
+        {
+          "name": "line/negative/focus",
+          "type": "COLOR",
+          "values": {
+            "Light": "#FF42421F",
+            "Dark": "#FF63631F"
+          },
+          "description": "오류 상태 입력 필드의 포커스 링이에요. · Light: #FF4242 12% · Dark: #FF6363 12%",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--semantic-line-negative-focus)"
+          }
+        }
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "Display 1/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 56,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 72
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -3.190000057220459
+      },
+      "description": "56/72 · -0.0319em · weight 400"
+    },
+    {
+      "name": "Display 1/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 56,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 72
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -3.190000057220459
+      },
+      "description": "56/72 · -0.0319em · weight 500"
+    },
+    {
+      "name": "Display 1/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Bold",
+      "fontSize": 56,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 72
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -3.190000057220459
+      },
+      "description": "56/72 · -0.0319em · weight 700"
+    },
+    {
+      "name": "Display 2/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 40,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 52
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.819999933242798
+      },
+      "description": "40/52 · -0.0282em · weight 400"
+    },
+    {
+      "name": "Display 2/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 40,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 52
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.819999933242798
+      },
+      "description": "40/52 · -0.0282em · weight 500"
+    },
+    {
+      "name": "Display 2/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Bold",
+      "fontSize": 40,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 52
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.819999933242798
+      },
+      "description": "40/52 · -0.0282em · weight 700"
+    },
+    {
+      "name": "Display 3/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 36,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 48
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.700000047683716
+      },
+      "description": "36/48 · -0.027000000000000003em · weight 400"
+    },
+    {
+      "name": "Display 3/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 36,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 48
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.700000047683716
+      },
+      "description": "36/48 · -0.027000000000000003em · weight 500"
+    },
+    {
+      "name": "Display 3/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Bold",
+      "fontSize": 36,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 48
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.700000047683716
+      },
+      "description": "36/48 · -0.027000000000000003em · weight 700"
+    },
+    {
+      "name": "Title 1/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 32,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 44
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.5299999713897705
+      },
+      "description": "32/44 · -0.0253em · weight 400"
+    },
+    {
+      "name": "Title 1/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 32,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 44
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.5299999713897705
+      },
+      "description": "32/44 · -0.0253em · weight 500"
+    },
+    {
+      "name": "Title 1/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Bold",
+      "fontSize": 32,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 44
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.5299999713897705
+      },
+      "description": "32/44 · -0.0253em · weight 700"
+    },
+    {
+      "name": "Title 2/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 28,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 38
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.359999895095825
+      },
+      "description": "28/38 · -0.0236em · weight 400"
+    },
+    {
+      "name": "Title 2/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 28,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 38
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.359999895095825
+      },
+      "description": "28/38 · -0.0236em · weight 500"
+    },
+    {
+      "name": "Title 2/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Bold",
+      "fontSize": 28,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 38
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.359999895095825
+      },
+      "description": "28/38 · -0.0236em · weight 700"
+    },
+    {
+      "name": "Title 3/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 24,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 32
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.299999952316284
+      },
+      "description": "24/32 · -0.023em · weight 400"
+    },
+    {
+      "name": "Title 3/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 24,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 32
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.299999952316284
+      },
+      "description": "24/32 · -0.023em · weight 500"
+    },
+    {
+      "name": "Title 3/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Bold",
+      "fontSize": 24,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 32
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.299999952316284
+      },
+      "description": "24/32 · -0.023em · weight 700"
+    },
+    {
+      "name": "Heading 1/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 22,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 30
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -1.940000057220459
+      },
+      "description": "22/30 · -0.0194em · weight 400"
+    },
+    {
+      "name": "Heading 1/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 22,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 30
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -1.940000057220459
+      },
+      "description": "22/30 · -0.0194em · weight 500"
+    },
+    {
+      "name": "Heading 1/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 22,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 30
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -1.940000057220459
+      },
+      "description": "22/30 · -0.0194em · weight 600"
+    },
+    {
+      "name": "Heading 2/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 20,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -1.2000000476837158
+      },
+      "description": "20/28 · -0.012em · weight 400"
+    },
+    {
+      "name": "Heading 2/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 20,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -1.2000000476837158
+      },
+      "description": "20/28 · -0.012em · weight 500"
+    },
+    {
+      "name": "Heading 2/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 20,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -1.2000000476837158
+      },
+      "description": "20/28 · -0.012em · weight 600"
+    },
+    {
+      "name": "Headline 1/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 18,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -0.20000000298023224
+      },
+      "description": "18/26 · -0.002em · weight 400"
+    },
+    {
+      "name": "Headline 1/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 18,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -0.20000000298023224
+      },
+      "description": "18/26 · -0.002em · weight 500"
+    },
+    {
+      "name": "Headline 1/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 18,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -0.20000000298023224
+      },
+      "description": "18/26 · -0.002em · weight 600"
+    },
+    {
+      "name": "Headline 2/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 17,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "description": "17/24 · 0em · weight 400"
+    },
+    {
+      "name": "Headline 2/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 17,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "description": "17/24 · 0em · weight 500"
+    },
+    {
+      "name": "Headline 2/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 17,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "description": "17/24 · 0em · weight 600"
+    },
+    {
+      "name": "Body 1 Normal/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5699999928474426
+      },
+      "description": "16/24 · 0.005699999999999999em · weight 400"
+    },
+    {
+      "name": "Body 1 Normal/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5699999928474426
+      },
+      "description": "16/24 · 0.005699999999999999em · weight 500"
+    },
+    {
+      "name": "Body 1 Normal/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5699999928474426
+      },
+      "description": "16/24 · 0.005699999999999999em · weight 600"
+    },
+    {
+      "name": "Body 1 Reading/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5699999928474426
+      },
+      "description": "16/26 · 0.005699999999999999em · weight 400"
+    },
+    {
+      "name": "Body 1 Reading/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5699999928474426
+      },
+      "description": "16/26 · 0.005699999999999999em · weight 500"
+    },
+    {
+      "name": "Body 1 Reading/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5699999928474426
+      },
+      "description": "16/26 · 0.005699999999999999em · weight 600"
+    },
+    {
+      "name": "Body 2 Normal/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 15,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.9599999785423279
+      },
+      "description": "15/22 · 0.0096em · weight 400"
+    },
+    {
+      "name": "Body 2 Normal/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 15,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.9599999785423279
+      },
+      "description": "15/22 · 0.0096em · weight 500"
+    },
+    {
+      "name": "Body 2 Normal/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 15,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.9599999785423279
+      },
+      "description": "15/22 · 0.0096em · weight 600"
+    },
+    {
+      "name": "Body 2 Reading/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 15,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.9599999785423279
+      },
+      "description": "15/24 · 0.0096em · weight 400"
+    },
+    {
+      "name": "Body 2 Reading/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 15,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.9599999785423279
+      },
+      "description": "15/24 · 0.0096em · weight 500"
+    },
+    {
+      "name": "Body 2 Reading/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 15,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.9599999785423279
+      },
+      "description": "15/24 · 0.0096em · weight 600"
+    },
+    {
+      "name": "Label 1 Normal/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.4500000476837158
+      },
+      "description": "14/20 · 0.014499999999999999em · weight 400"
+    },
+    {
+      "name": "Label 1 Normal/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.4500000476837158
+      },
+      "description": "14/20 · 0.014499999999999999em · weight 500"
+    },
+    {
+      "name": "Label 1 Normal/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.4500000476837158
+      },
+      "description": "14/20 · 0.014499999999999999em · weight 600"
+    },
+    {
+      "name": "Label 1 Reading/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.4500000476837158
+      },
+      "description": "14/22 · 0.014499999999999999em · weight 400"
+    },
+    {
+      "name": "Label 1 Reading/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.4500000476837158
+      },
+      "description": "14/22 · 0.014499999999999999em · weight 500"
+    },
+    {
+      "name": "Label 1 Reading/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.4500000476837158
+      },
+      "description": "14/22 · 0.014499999999999999em · weight 600"
+    },
+    {
+      "name": "Label 2/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 13,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.940000057220459
+      },
+      "description": "13/18 · 0.0194em · weight 400"
+    },
+    {
+      "name": "Label 2/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 13,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.940000057220459
+      },
+      "description": "13/18 · 0.0194em · weight 500"
+    },
+    {
+      "name": "Label 2/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 13,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 1.940000057220459
+      },
+      "description": "13/18 · 0.0194em · weight 600"
+    },
+    {
+      "name": "Caption 1/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 12,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 2.5199999809265137
+      },
+      "description": "12/16 · 0.0252em · weight 400"
+    },
+    {
+      "name": "Caption 1/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 12,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 2.5199999809265137
+      },
+      "description": "12/16 · 0.0252em · weight 500"
+    },
+    {
+      "name": "Caption 1/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 12,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 2.5199999809265137
+      },
+      "description": "12/16 · 0.0252em · weight 600"
+    },
+    {
+      "name": "Caption 2/Regular",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Regular",
+      "fontSize": 11,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 3.109999895095825
+      },
+      "description": "11/14 · 0.0311em · weight 400"
+    },
+    {
+      "name": "Caption 2/Medium",
+      "fontFamily": "Pretendard",
+      "fontStyle": "Medium",
+      "fontSize": 11,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 3.109999895095825
+      },
+      "description": "11/14 · 0.0311em · weight 500"
+    },
+    {
+      "name": "Caption 2/Bold",
+      "fontFamily": "Pretendard",
+      "fontStyle": "SemiBold",
+      "fontSize": 11,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 3.109999895095825
+      },
+      "description": "11/14 · 0.0311em · weight 600"
+    }
+  ],
+  "paintStyles": [],
+  "effectStyles": [
+    {
+      "name": "Shadow/Normal/XSmall",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717171A",
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "radius": 2,
+          "spread": -1,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    },
+    {
+      "name": "Shadow/Normal/Small",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717170F",
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "radius": 4,
+          "spread": -2,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717170F",
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 6,
+          "spread": -1,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    },
+    {
+      "name": "Shadow/Normal/Medium",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171712",
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 6,
+          "spread": -2,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171712",
+          "offset": {
+            "x": 0,
+            "y": 10
+          },
+          "radius": 15,
+          "spread": -3,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    },
+    {
+      "name": "Shadow/Normal/Large",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171714",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "radius": 10,
+          "spread": -4,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171714",
+          "offset": {
+            "x": 0,
+            "y": 16
+          },
+          "radius": 24,
+          "spread": -6,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    },
+    {
+      "name": "Shadow/Normal/XLarge",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717171A",
+          "offset": {
+            "x": 0,
+            "y": 10
+          },
+          "radius": 15,
+          "spread": -5,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717171F",
+          "offset": {
+            "x": 0,
+            "y": 24
+          },
+          "radius": 38,
+          "spread": -10,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    },
+    {
+      "name": "Shadow/Drop/XSmall",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717170D",
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "radius": 0.5,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "drop-shadow filter (for non-rectangular shapes)"
+    },
+    {
+      "name": "Shadow/Drop/Small",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171708",
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "radius": 1,
+          "spread": 0,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171708",
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 2.5,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "drop-shadow filter (for non-rectangular shapes)"
+    },
+    {
+      "name": "Shadow/Drop/Medium",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171709",
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 2,
+          "spread": 0,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171709",
+          "offset": {
+            "x": 0,
+            "y": 10
+          },
+          "radius": 6,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "drop-shadow filter (for non-rectangular shapes)"
+    },
+    {
+      "name": "Shadow/Drop/Large",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717170A",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "radius": 3,
+          "spread": 0,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171708",
+          "offset": {
+            "x": 0,
+            "y": 16
+          },
+          "radius": 9,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "drop-shadow filter (for non-rectangular shapes)"
+    },
+    {
+      "name": "Shadow/Drop/XLarge",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717170D",
+          "offset": {
+            "x": 0,
+            "y": 10
+          },
+          "radius": 5,
+          "spread": 0,
+          "visible": true
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717170F",
+          "offset": {
+            "x": 0,
+            "y": 24
+          },
+          "radius": 14,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "drop-shadow filter (for non-rectangular shapes)"
+    },
+    {
+      "name": "Shadow/Spread/Small",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#1717171A",
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 60,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    },
+    {
+      "name": "Shadow/Spread/Medium",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": "#17171729",
+          "offset": {
+            "x": 0,
+            "y": 15
+          },
+          "radius": 75,
+          "spread": 0,
+          "visible": true
+        }
+      ],
+      "description": "Elevation shadow"
+    }
+  ],
+  "gridStyles": [
+    {
+      "name": "Grid/Mobile",
+      "layoutGrids": [
+        {
+          "pattern": "COLUMNS",
+          "visible": true,
+          "color": {
+            "r": 1,
+            "g": 0.25999999046325684,
+            "b": 0.25999999046325684,
+            "a": 0.10000000149011612
+          },
+          "gutterSize": 12,
+          "alignment": "STRETCH",
+          "count": 4,
+          "offset": 20,
+          "boundVariables": {}
+        }
+      ],
+      "description": "4칼럼 · 좌우 마진 20 · 칼럼 간격 12 (375 기준 칼럼 74.75px)"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 @import 'tailwindcss';
+/* 디자인 토큰(색 · 간격 · 반경 · 그림자 · 글자) — Figma 에서 만든 생성 파일 */
+@import '../styles/tokens/tokens.css';
 
-/* 색·글자 크기 같은 토큰은 디자인 시스템을 정할 때 여기에 더한다 */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
