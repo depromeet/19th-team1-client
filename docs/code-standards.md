@@ -366,8 +366,16 @@
 
 ### C-31 디자인 시스템 전까지 Tailwind 스케일을 먼저 · `초안` · `글`
 
+- 대체됨: C-56
 - 기준: 임의값(`w-[13px]`)보다 스케일 값. 디자인 토큰이 생기면 이 기준을 토큰 기준으로 바꾼다.
 - 왜: 임의값이 쌓이면 나중에 토큰으로 옮길 때 하나하나 판단해야 한다.
+
+### C-56 색 · 간격 · 반경 · 그림자 · 글자는 디자인 토큰 클래스로 · `초안` · `기계`(일부)
+
+- 기준: 시안의 토큰 이름 그대로인 클래스를 쓴다 — `p-16` · `rounded-12` · `bg-gray-50` · `text-foreground-negative-primary` · `shadow-normal-small` · `typo-body-1-normal-bold`. 아이콘 · 컨트롤 크기는 `size-dimension-24` · `w-dimension-18` · `h-dimension-48`. 임의값(`p-[13px]` · `bg-[#fff]`)과 `var(--…)` 직접 참조를 쓰지 않는다 — 토큰을 데이터로 그리는 미리 보기(`features/design-system`)만 예외. 시안에 없는 값이 필요하면 디자인 파트에 묻는다.
+  토큰은 `apps/web/src/styles/tokens/tokens.css` 에 있고 손으로 고치지 않는다 — Figma 에서 내보낸 `figma-tokens.json` 을 바꾼 뒤 `pnpm --filter @team1/web tokens` 로 다시 만든다.
+- 왜: 숫자가 시안의 px 과 같아(`p-16` = 16px) 시안을 보고 그대로 옮길 수 있고, 시안이 바뀌면 토큰 한 곳만 바뀐다.
+- 기계(일부): 시안이 정하는 종류의 Tailwind 기본값(색 · 간격 · 반경 · 글자 크기 · 굵기 · 자간 · 행간 · 그림자)을 꺼서 시안 밖 값(`p-13` · `bg-red-500` · `rounded-lg` · `text-2xl` · `font-bold` · `shadow-md`)은 클래스가 생기지 않는다. 글자 크기 · 굵기 · 자간 · 행간은 `typo-*` 한 클래스로만 쓴다. 임의값과 Tailwind 가 따로 만드는 `leading-<간격>` · `leading-none` 은 막지 못한다.
 
 ### C-32 클래스 순서는 Prettier 가 정렬한다 · `초안` · `기계`
 

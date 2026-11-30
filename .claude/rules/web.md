@@ -52,7 +52,7 @@ paths:
 ## 스타일
 
 - Tailwind. 조건부 클래스는 `cn()` (`@/lib/cn`) 으로 합친다 (C-30). 클래스 순서는 Prettier 가 정렬한다.
-- 디자인 시스템이 생기기 전까지 임의값(`w-[13px]`)보다 Tailwind 스케일을 먼저 쓴다 (C-31).
+- 색 · 간격 · 반경 · 그림자 · 글자 · 크기는 시안 이름 그대로인 토큰 클래스로(`p-16` · `bg-gray-50` · `typo-body-1-normal-bold` · `size-dimension-24`). 임의값 · `var(--…)` 직접 참조 금지, `tokens.css` 는 생성 파일 (C-56).
 
 ## 접근성
 
