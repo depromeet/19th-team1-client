@@ -3,6 +3,6 @@
 @import '../styles/tokens/tokens.css';
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
