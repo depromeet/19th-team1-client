@@ -20,6 +20,7 @@ describe('DesignSystemPreview', () => {
       'Opacity',
       'Dimension',
       'Shadow',
+      'Examples',
     ]) {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     }
