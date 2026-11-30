@@ -46,9 +46,9 @@ export const RULES = [
  * 셸(`bash` · `sh` · `zsh` · `dash` · `ssh`, 경로로 불러도)에 넘기는 heredoc 은 — 앞에 오든(`bash <<`) 파이프로 받든(`<< … | bash`) — 본문이 실행되므로 빼지 않는다.
  * 다른 인터프리터(`python3 -` · `node`)는 셸 명령이 아니라 보지 않는다 — `node -e` 처럼 이 훅이 다루지 않는 우회다.
  */
-// heredoc 본문을 실행하는 것 — 셸(경로로 불러도) · `source` · `eval` · 점 명령
+// heredoc 본문을 실행하는 것 — 셸(경로로 불러도) · `source` · `eval` · 점 명령. 이름 뒤에 공백 · 구분 기호가 와야 한다(`docs/source/` 같은 경로는 아님)
 const SHELL_INPUT =
-  /(?:^|[\s;&|(/])(?:bash|sh|zsh|dash|ksh|ssh|source|eval)\b|(?:^|[\s;&|(])\.\s/;
+  /(?:^|[\s;&|(/])(?:bash|sh|zsh|dash|ksh|ssh|source|eval)(?=[\s;&|)<>]|$)|(?:^|[\s;&|(])\.\s/;
 
 export function stripHeredoc(command) {
   return command.replace(

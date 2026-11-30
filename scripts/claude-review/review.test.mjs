@@ -6,6 +6,7 @@ import {
   commentableLines,
   formatFinding,
   formatSummary,
+  fromDiffLine,
   redact,
 } from './review.mjs';
 
@@ -94,4 +95,12 @@ test('키 모양 글자는 공개 댓글에 나가기 전에 가린다', () => {
     ),
     '키는 [가림] 이고 토큰은 [가림]',
   );
+});
+
+test('diff 파일의 줄 번호를 실제 줄 번호로 바꾼다 — 다른 파일 · 지운 줄이면 null', () => {
+  // DIFF 의 5번째 줄은 a.ts 의 문맥 줄 10, 7번째 줄은 추가된 11, 6번째 줄은 지운 줄
+  assert.equal(fromDiffLine(DIFF, 'a.ts', 5), 10);
+  assert.equal(fromDiffLine(DIFF, 'a.ts', 7), 11);
+  assert.equal(fromDiffLine(DIFF, 'a.ts', 6), null);
+  assert.equal(fromDiffLine(DIFF, 'new.ts', 7), null);
 });

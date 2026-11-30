@@ -84,7 +84,8 @@ const SCHEMA = {
   required: ['findings', 'scope', 'checked'],
 };
 
-// 공개 댓글에 키가 섞여 나가지 않게 — PR 안 글이 리뷰어에게 환경 변수를 읽어 적으라고 시킬 수 있다
+// 공개 댓글에 키가 섞여 나가지 않게 — PR 안 글이 리뷰어에게 환경 변수를 읽어 적으라고 시킬 수 있다.
+// 줄 댓글 · 요약뿐 아니라 실패 글(result.json 의 error — 워크플로가 요약 댓글에 붙인다)도 가린다
 const SECRET =
   /sk-ant-[\w-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}/g;
 export const redact = (text) => text.replace(SECRET, '[가림]');
@@ -170,6 +171,30 @@ export function commentableLines(diff) {
   return lines;
 }
 
+/**
+ * diff 파일의 몇 번째 줄인지(1부터)를 그 파일의 실제 줄 번호로 바꾼다. 그 줄이 path 파일의 + 쪽(추가 · 문맥)이 아니면 null.
+ * 지시문은 실제 줄 번호를 쓰라고 하지만 모델이 diff 파일의 줄 번호를 내는 일이 되풀이됐다(PR #7) — 그때 줄 댓글을 살린다.
+ */
+export function fromDiffLine(diff, path, diffLine) {
+  let file = null;
+  let line = 0;
+  const rows = diff.split('\n');
+  for (let i = 0; i < rows.length; i += 1) {
+    const text = rows[i];
+    let mapped = null;
+    if (text.startsWith('+++ ')) {
+      file = text === '+++ /dev/null' ? null : text.slice(6);
+    } else if (text.startsWith('@@')) {
+      line = Number(/\+(\d+)/.exec(text)?.[1] ?? 0);
+    } else if (file && (text.startsWith('+') || text.startsWith(' '))) {
+      mapped = line;
+      line += 1;
+    }
+    if (i + 1 === diffLine) return file === path ? mapped : null;
+  }
+  return null;
+}
+
 async function review() {
   const { query } = await import('@anthropic-ai/claude-agent-sdk');
   const prompt = [
@@ -206,7 +231,11 @@ async function review() {
       {
         ok: !failed,
         error: failed
-          ? String(result?.result ?? result?.errors?.join(' · ') ?? '결과 없음')
+          ? redact(
+              String(
+                result?.result ?? result?.errors?.join(' · ') ?? '결과 없음',
+              ),
+            )
           : null,
         scope: output.scope ?? '',
         checked: output.checked ?? '',
@@ -227,7 +256,8 @@ async function review() {
 async function post() {
   const { REPO, PR, AFTER, GH_TOKEN } = process.env;
   const result = JSON.parse(readFileSync(`${DIR}/result.json`, 'utf8'));
-  const lines = commentableLines(readFileSync(`${DIR}/review.diff`, 'utf8'));
+  const diffText = readFileSync(`${DIR}/review.diff`, 'utf8');
+  const lines = commentableLines(diffText);
   const existing = readFileSync(`${DIR}/existing.jsonl`, 'utf8')
     .split('\n')
     .filter(Boolean)
@@ -244,10 +274,13 @@ async function post() {
         c.body?.startsWith(head),
     );
     if (duplicate) continue;
-    if (lines.get(finding.path)?.has(finding.line)) {
+    const line = lines.get(finding.path)?.has(finding.line)
+      ? finding.line
+      : fromDiffLine(diffText, finding.path, finding.line);
+    if (line) {
       comments.push({
         path: finding.path,
-        line: finding.line,
+        line,
         side: 'RIGHT',
         body: redact(formatFinding(finding)),
       });

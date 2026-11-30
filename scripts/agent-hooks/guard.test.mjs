@@ -88,6 +88,10 @@ const CASES = [
   ['GIT_EDITOR=true git commit -m "docs: cat .env 안내"', 'pass'],
   ['if true; then git commit -m "docs: cat .env 안내"; fi', 'pass'],
   ['git commit --author="A (팀)" -m "docs: cat .env 안내"', 'pass'],
+  // PR #7 Claude 리뷰 — 경로에 source · sh 가 들어간 파일 쓰기는 셸로 넘기는 것이 아니다
+  ["cat > docs/source/guide.md <<'EOF'\nnpm install zod\nEOF", 'pass'],
+  ["cat > lib/sh-utils/a.md <<'EOF'\nnpm install zod\nEOF", 'pass'],
+  ["/bin/sh<<'EOF'\nnpm install zod\nEOF", 'deny'],
   ["git commit -am 'docs: grep .env 예시'", 'pass'],
   ['gh pr create --title "x" --body "source .env 대신 .env.example"', 'pass'],
   [
