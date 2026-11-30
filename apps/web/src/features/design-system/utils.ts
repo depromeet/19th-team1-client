@@ -47,7 +47,10 @@ function collection(tokens: FigmaTokens, name: string) {
 export function toPreview(tokens: FigmaTokens) {
   const color = collection(tokens, COLOR_COLLECTION);
   const status = collection(tokens, SEMANTIC_COLLECTION);
-  const scaleVariables = tokens.collections.flatMap((c) => c.variables);
+  // 값은 tokens.css 와 같게 그 변수가 속한 컬렉션의 기본 모드로 고른다
+  const scaleVariables = tokens.collections.flatMap((c) =>
+    c.variables.map((variable) => ({ variable, mode: c.defaultMode })),
+  );
 
   return {
     title: tokens.source.file,
@@ -67,11 +70,11 @@ export function toPreview(tokens: FigmaTokens) {
     scales: SCALE_GROUPS.map((group) => ({
       group,
       items: scaleVariables
-        .filter((v) => groupOf(v.name) === group)
-        .map((v) => ({
-          name: v.name,
-          cssVar: cssName(v),
-          value: displayValue(v, Object.keys(v.values)[0]),
+        .filter(({ variable }) => groupOf(variable.name) === group)
+        .map(({ variable, mode }) => ({
+          name: variable.name,
+          cssVar: cssName(variable),
+          value: displayValue(variable, mode),
         })),
     })),
     typography: tokens.textStyles.map((style) => ({

@@ -106,6 +106,33 @@ describe('toPreview', () => {
     expect(byGroup.spacing).toEqual([]);
   });
 
+  it('모드가 여럿인 크기 토큰은 tokens.css 처럼 컬렉션 기본 모드 값을 보인다', () => {
+    const [color, scale, status] = tokens.collections;
+    const preview = toPreview({
+      ...tokens,
+      collections: [
+        color,
+        {
+          ...scale,
+          modes: ['Value', 'Compact'],
+          defaultMode: 'Compact',
+          variables: [
+            {
+              name: 'spacing/4',
+              type: 'FLOAT',
+              values: { Value: 4, Compact: 2 },
+              codeSyntax: { WEB: 'var(--spacing-4)' },
+            },
+          ],
+        },
+        status,
+      ],
+    });
+
+    const spacing = preview.scales.find((s) => s.group === 'spacing');
+    expect(spacing?.items.map((i) => i.value)).toEqual(['2px']);
+  });
+
   it('drop-shadow 는 겹마다 drop-shadow() 로 나눠 그린다', () => {
     expect(preview.shadows[0]).toEqual({
       name: 'Shadow/Drop/Small',
