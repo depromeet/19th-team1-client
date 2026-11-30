@@ -7,7 +7,7 @@
 // SDK 는 이 폴더의 package.json · pnpm-lock.yaml 로만 설치한다(워크스페이스 밖 — 플랫폼별 실행 파일이 커서
 // 팀원 설치에 섞지 않는다). 로컬: pnpm install --dir scripts/claude-review --ignore-workspace --frozen-lockfile
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const DIR = '.claude-review';
@@ -195,6 +195,20 @@ export function fromDiffLine(diff, path, diffLine) {
   return null;
 }
 
+/**
+ * 지적을 달 줄. diff 안의 실제 줄이면 그대로. 아니면 파일 줄 수보다 큰 번호(실제 줄로는 있을 수 없음)일 때만
+ * diff 파일의 줄 번호로 보고 바꾼다 — 바뀌지 않은 줄을 낸 지적이 엉뚱한 줄로 가지 않게. 달 수 없으면 null.
+ */
+export function placeLine(finding, diffText, lines, fileLength) {
+  if (lines.get(finding.path)?.has(finding.line)) return finding.line;
+  if (fileLength !== null && finding.line > fileLength)
+    return fromDiffLine(diffText, finding.path, finding.line);
+  return null;
+}
+
+const fileLength = (file) =>
+  existsSync(file) ? readFileSync(file, 'utf8').split('\n').length : null;
+
 async function review() {
   const { query } = await import('@anthropic-ai/claude-agent-sdk');
   const prompt = [
@@ -267,16 +281,15 @@ async function post() {
   const outside = new Set();
   for (const finding of result.findings) {
     const head = findingHead(finding);
+    const line = placeLine(finding, diffText, lines, fileLength(finding.path));
+    // 중복은 실제로 달 줄로 본다 — 바꾸기 전 번호로 보면 다시 돌릴 때마다 같은 댓글이 또 달린다
     const duplicate = existing.some(
       (c) =>
         c.path === finding.path &&
-        c.line === finding.line &&
+        c.line === (line ?? finding.line) &&
         c.body?.startsWith(head),
     );
     if (duplicate) continue;
-    const line = lines.get(finding.path)?.has(finding.line)
-      ? finding.line
-      : fromDiffLine(diffText, finding.path, finding.line);
     if (line) {
       comments.push({
         path: finding.path,

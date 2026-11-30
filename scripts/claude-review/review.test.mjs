@@ -7,6 +7,7 @@ import {
   formatFinding,
   formatSummary,
   fromDiffLine,
+  placeLine,
   redact,
 } from './review.mjs';
 
@@ -103,4 +104,15 @@ test('diff 파일의 줄 번호를 실제 줄 번호로 바꾼다 — 다른 파
   assert.equal(fromDiffLine(DIFF, 'a.ts', 7), 11);
   assert.equal(fromDiffLine(DIFF, 'a.ts', 6), null);
   assert.equal(fromDiffLine(DIFF, 'new.ts', 7), null);
+});
+
+test('달 줄 — diff 안이면 그대로, 파일보다 큰 번호만 diff 줄로 바꾸고, 바뀌지 않은 실제 줄은 달지 않는다', () => {
+  const lines = commentableLines(DIFF);
+  const at = (line) => ({ path: 'a.ts', line });
+  assert.equal(placeLine(at(11), DIFF, lines, 40), 11);
+  // a.ts 가 40줄인데 7 이 diff 안이 아님 → 실제 줄(바뀌지 않은 줄)로 본다 → 달지 않음
+  assert.equal(placeLine(at(7), DIFF, lines, 40), null);
+  // a.ts 가 5줄이면 7 은 실제 줄일 수 없다 → diff 파일 7번째 줄 = a.ts 의 11
+  assert.equal(placeLine(at(7), DIFF, lines, 5), 11);
+  assert.equal(placeLine(at(7), DIFF, lines, null), null);
 });

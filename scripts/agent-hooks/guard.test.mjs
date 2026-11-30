@@ -91,6 +91,9 @@ const CASES = [
   // PR #7 Claude 리뷰 — 경로에 source · sh 가 들어간 파일 쓰기는 셸로 넘기는 것이 아니다
   ["cat > docs/source/guide.md <<'EOF'\nnpm install zod\nEOF", 'pass'],
   ["cat > lib/sh-utils/a.md <<'EOF'\nnpm install zod\nEOF", 'pass'],
+  ["cat > docs/source <<'EOF'\nnpm install zod\nEOF", 'pass'],
+  ["cat > bin/sh <<'EOF'\nnpm install zod\nEOF", 'pass'],
+  ["cat <<'EOF' > out.txt 2>&1 | bash\nnpm install zod\nEOF", 'deny'],
   ["/bin/sh<<'EOF'\nnpm install zod\nEOF", 'deny'],
   ["git commit -am 'docs: grep .env 예시'", 'pass'],
   ['gh pr create --title "x" --body "source .env 대신 .env.example"', 'pass'],

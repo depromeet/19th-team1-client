@@ -54,7 +54,13 @@ export function stripHeredoc(command) {
   return command.replace(
     /([^\n]*?)<<-?\s*(['"]?)(\w+)\2([^\n]*)\n([\s\S]*?)\n\s*\3\b/g,
     (whole, before, quote, _tag, rest, body) => {
-      if (SHELL_INPUT.test(`${before} ${rest}`)) return whole;
+      // 리다이렉트 대상(`> docs/source`)은 파일 이름이지 셸이 아니다 — 지우고 본다
+      if (
+        SHELL_INPUT.test(
+          `${before} ${rest}`.replace(/[<>]+&?\s*[^\s;&|]+/g, ' '),
+        )
+      )
+        return whole;
       const substitutions = quote
         ? []
         : (body.match(/\$\([^)]*\)|`[^`]*`/g) ?? []);
