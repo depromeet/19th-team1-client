@@ -1,0 +1,99 @@
+import { ApiError } from '@/lib/api/api-error';
+import {
+  AUTH_ROUTES,
+  HOME_PATH,
+  LOGIN_NOTICES,
+  LOGIN_PATH,
+  type LoginNotice,
+} from '@/lib/auth/routes';
+import { toSafeNextPath } from '@/lib/auth/utils';
+
+/**
+ * 로그인이 실패해 로그인 화면으로 돌아올 때 `?error=` 에 싣는 값. 서버 `AuthError` 의 코드를 그대로 쓴다.
+ * - `AUTH_INVALID_OAUTH_CODE`: 인가 코드를 쓸 수 없다(서버 판단), state 가 다르거나 카카오가 코드를 안 줬다(웹 판단)
+ * - `AUTH_REDIRECT_URI_NOT_ALLOWED`: 지금 웹 주소의 콜백이 서버 허용 목록에 없다(허용 목록에 없는 포트 · 미리보기 주소)
+ * - `AUTH_OAUTH_UNAVAILABLE`: 서버 · 카카오에 닿지 못했다
+ */
+export const LOGIN_ERROR_CODES = [
+  'AUTH_INVALID_OAUTH_CODE',
+  'AUTH_REDIRECT_URI_NOT_ALLOWED',
+  'AUTH_OAUTH_UNAVAILABLE',
+] as const;
+
+export type LoginErrorCode = (typeof LOGIN_ERROR_CODES)[number];
+
+/** 화면 문구는 서버 `AuthError` 의 메시지를 그대로 쓴다 */
+export const LOGIN_ERROR_MESSAGES: Record<LoginErrorCode, string> = {
+  AUTH_INVALID_OAUTH_CODE:
+    '로그인 정보가 올바르지 않습니다. 다시 로그인해 주세요.',
+  AUTH_REDIRECT_URI_NOT_ALLOWED: '허용하지 않은 로그인 주소입니다.',
+  AUTH_OAUTH_UNAVAILABLE:
+    '로그인 서비스에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+};
+
+/** 로그인 화면 안내 문구 — 시안 COMMON-01(78번) 토스트 글자 그대로 */
+export const LOGIN_NOTICE_MESSAGES: Record<LoginNotice, string> = {
+  [LOGIN_NOTICES.loggedOut]: '로그아웃했어요.',
+};
+
+export function toLoginNotice(value: string | null): LoginNotice | null {
+  return (
+    Object.values(LOGIN_NOTICES).find((notice) => notice === value) ?? null
+  );
+}
+
+export function toLoginErrorCode(value: string | null): LoginErrorCode | null {
+  return LOGIN_ERROR_CODES.find((code) => code === value) ?? null;
+}
+
+/** 서버 로그인 API 의 실패를 로그인 화면에 보일 코드로. 응답을 못 받았거나 서버가 잘못됐으면 "연결 못 함" */
+export function loginErrorCodeOf(error: unknown): LoginErrorCode {
+  if (error instanceof ApiError && error.kind === 'http') {
+    const code = toLoginErrorCode(error.code);
+    if (code !== null) return code;
+    if (error.status !== null && error.status < 500)
+      return 'AUTH_INVALID_OAUTH_CODE';
+  }
+  return 'AUTH_OAUTH_UNAVAILABLE';
+}
+
+/** 로그인 실패로 돌아갈 로그인 화면 주소. 다시 로그인하면 원래 가려던 곳(`next`)으로 간다 */
+export function toLoginErrorPath(code: LoginErrorCode, next: string): string {
+  const params = new URLSearchParams({ error: code });
+  const safeNext = toSafeNextPath(next);
+  if (safeNext !== HOME_PATH) params.set('next', safeNext);
+  return `${LOGIN_PATH}?${params.toString()}`;
+}
+
+/**
+ * 카카오가 인가 코드를 돌려보낼 주소 — 지금 열린 웹 주소의 콜백.
+ * 카카오 인가 요청과 서버 로그인 요청(`redirectUri`)에 같은 값을 보낸다 — 서버는 글자 그대로 같아야 받는다.
+ */
+export function toKakaoRedirectUri(origin: string): string {
+  return new URL(AUTH_ROUTES.kakaoCallback, origin).toString();
+}
+
+const KAKAO_AUTHORIZE_URL = 'https://kauth.kakao.com/oauth/authorize';
+
+/** 카카오 인가 화면 주소 — https://developers.kakao.com/docs/latest/ko/kakaologin/rest-api#request-code */
+interface KakaoAuthorizeParams {
+  /** 카카오 REST API 키 */
+  clientId: string;
+  redirectUri: string;
+  state: string;
+}
+
+export function buildKakaoAuthorizeUrl({
+  clientId,
+  redirectUri,
+  state,
+}: KakaoAuthorizeParams): string {
+  const url = new URL(KAKAO_AUTHORIZE_URL);
+  url.search = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: 'code',
+    state,
+  }).toString();
+  return url.toString();
+}
