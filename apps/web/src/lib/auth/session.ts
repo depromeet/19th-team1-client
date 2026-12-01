@@ -1,0 +1,83 @@
+import { z } from 'zod';
+
+import { ApiError } from '@/lib/api/api-error';
+import { clearAccessToken, setAccessToken } from '@/lib/auth/access-token';
+import { AUTH_ROUTES } from '@/lib/auth/routes';
+import { toLoggedOutLoginPath, toLoginPath } from '@/lib/auth/utils';
+
+/** `/auth/refresh` 성공 응답. 리프레시 토큰은 httpOnly 쿠키라 본문에 없다 */
+export const refreshResultSchema = z.object({
+  data: z.object({ accessToken: z.string().min(1) }),
+});
+
+export type RefreshResult = z.infer<typeof refreshResultSchema>;
+
+// 동시에 여러 요청이 401 을 받아도 재발급은 한 번만 한다 — 리프레시 토큰은 쓸 때마다 바뀌어서,
+// 같은 토큰으로 두 번 부르면 늦은 쪽은 이미 폐기된 토큰을 보낸다
+let refreshing: Promise<string | null> | null = null;
+
+/**
+ * 리프레시 쿠키로 새 액세스 토큰을 받아 저장한다. 로그인이 끝났으면(쿠키 없음 · 만료 · 폐기) null.
+ * 응답을 못 받는 등 로그인 여부를 모르는 실패는 ApiError 로 던진다 — 그때 로그아웃시키지 않는다.
+ * 재발급은 `/auth/refresh`(같은 출처의 Next 라우트)라 서버 API 클라이언트를 거치지 않는다.
+ */
+export function refreshAccessToken(): Promise<string | null> {
+  refreshing ??= requestRefresh().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+async function requestRefresh(): Promise<string | null> {
+  const url = AUTH_ROUTES.refresh;
+  let response: Response;
+  try {
+    // 서버 API 가 아니라 우리 Next 라우트라 api 클라이언트(C-52)를 쓰지 않는다
+    response = await fetch(url, { method: 'POST' });
+  } catch (error) {
+    throw ApiError.fromNetwork(error, url);
+  }
+  const body: unknown = await response.json().catch(() => null);
+  if (response.status === 401) {
+    clearAccessToken();
+    return null;
+  }
+  if (!response.ok) throw ApiError.fromResponse(response.status, body, url);
+  const parsed = refreshResultSchema.safeParse(body);
+  if (!parsed.success)
+    throw ApiError.fromValidation(parsed.error, url, response.status);
+  setAccessToken(parsed.data.data.accessToken);
+  return parsed.data.data.accessToken;
+}
+
+/** 로그인이 끝났다 — 남은 토큰을 지우고 로그인 화면으로 보낸다. 로그인 뒤 지금 보던 곳으로 돌아온다 */
+export function expireSession() {
+  clearAccessToken();
+  const { pathname, search } = window.location;
+  window.location.assign(toLoginPath(`${pathname}${search}`));
+}
+
+/**
+ * 로그아웃 — 이 기기의 리프레시 쿠키를 지우고(서버에도 알림) 액세스 토큰을 지운 뒤,
+ * 로그인 화면으로 가서 "로그아웃했어요." 를 띄운다. 실패하면 ApiError 를 던진다 — 부른 화면이 알린다.
+ * 로그아웃 버튼(COMMON-04)이 정해지면 그 화면이 부른다.
+ */
+export async function logout() {
+  const url = AUTH_ROUTES.logout;
+  try {
+    // 서버 API 가 아니라 우리 Next 라우트라 api 클라이언트(C-52)를 쓰지 않는다
+    const response = await fetch(url, { method: 'POST' });
+    if (!response.ok)
+      throw ApiError.fromResponse(
+        response.status,
+        await response.json().catch(() => null),
+        url,
+      );
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw ApiError.fromNetwork(error, url);
+  } finally {
+    clearAccessToken();
+  }
+  window.location.assign(toLoggedOutLoginPath());
+}

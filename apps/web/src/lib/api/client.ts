@@ -1,7 +1,9 @@
 import { z } from 'zod';
 
 import { ApiError } from '@/lib/api/api-error';
-import { getClientEnv } from '@/lib/env';
+import { getAccessToken } from '@/lib/auth/access-token';
+import { expireSession, refreshAccessToken } from '@/lib/auth/session';
+import { getApiUrl } from '@/lib/env';
 
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -23,11 +25,20 @@ const DEFAULT_TIMEOUT_MS = 10_000;
 // 서버 성공 응답: { "data": ... } — 봉투를 벗겨 안의 값만 돌려준다
 const envelopeSchema = z.object({ data: z.unknown() });
 
+const API_BASE_PATH = '/api/v1/';
+
+/**
+ * 브라우저는 같은 출처의 `/api/v1/` 로 부르고 Next rewrites 가 서버로 넘긴다(서버에 CORS 불필요).
+ * Next 서버(라우트 핸들러)는 서버 API 로 바로 부른다.
+ */
+function apiBaseUrl() {
+  const origin =
+    typeof window === 'undefined' ? getApiUrl() : window.location.origin;
+  return new URL(API_BASE_PATH, origin).toString();
+}
+
 function buildUrl(path: string, query: RequestOptions['query']) {
-  const url = new URL(
-    path.replace(/^\//, ''),
-    withTrailingSlash(getClientEnv().NEXT_PUBLIC_API_URL),
-  );
+  const url = new URL(path.replace(/^\//, ''), apiBaseUrl());
   for (const [key, value] of Object.entries(query ?? {})) {
     for (const item of Array.isArray(value) ? value : [value]) {
       if (item !== null && item !== undefined)
@@ -35,10 +46,6 @@ function buildUrl(path: string, query: RequestOptions['query']) {
     }
   }
   return url.toString();
-}
-
-function withTrailingSlash(base: string) {
-  return base.endsWith('/') ? base : `${base}/`;
 }
 
 /**
@@ -95,19 +102,24 @@ function parseBody(text: string): unknown {
   }
 }
 
+function buildHeaders(body: unknown, accessToken: string | null) {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (accessToken !== null) headers.Authorization = `Bearer ${accessToken}`;
+  return headers;
+}
+
 async function send(
   method: Method,
   url: string,
   { body, signal, timeoutMs = DEFAULT_TIMEOUT_MS }: RequestOptions,
+  accessToken: string | null,
 ): Promise<RawResponse> {
   const timeout = withTimeout(signal, timeoutMs);
   try {
-    // 인증 방식(쿠키·헤더)이 정해지면 여기서 인증 정보를 싣고,
-    // 401 이면 토큰 갱신을 한 번만(동시에 여러 401 이 와도 갱신 요청은 하나) 한 뒤 다시 보낸다
     const response = await fetch(url, {
       method,
-      headers:
-        body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers: buildHeaders(body, accessToken),
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: timeout.signal,
     });
@@ -123,6 +135,30 @@ async function send(
   }
 }
 
+/**
+ * 브라우저에서는 액세스 토큰을 싣고, 401 이면 재발급을 한 번 한 뒤(동시에 여러 401 이 와도 재발급은 하나) 다시 보낸다.
+ * 재발급할 수 없으면(로그인이 끝남) 로그인 화면으로 보낸다. 다시 보낸 요청의 401 은 그대로 던진다.
+ * Next 서버에서는 토큰이 없다 — 인증 라우트가 서버의 로그인 · 재발급 API 를 부를 때만 쓴다.
+ */
+async function sendWithAuth(
+  method: Method,
+  url: string,
+  options: RequestOptions,
+): Promise<RawResponse> {
+  if (typeof window === 'undefined') return send(method, url, options, null);
+  try {
+    return await send(method, url, options, getAccessToken());
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.status !== 401) throw error;
+    const accessToken = await refreshAccessToken();
+    if (accessToken === null) {
+      expireSession();
+      throw error;
+    }
+    return send(method, url, options, accessToken);
+  }
+}
+
 async function request<T extends z.ZodType>(
   method: Method,
   path: string,
@@ -135,9 +171,9 @@ async function request<T extends z.ZodType>(
   // - 취소 신호를 따로 넘긴 호출: 수명이 달라 한쪽 취소가 다른 쪽까지 끊는다
   const raw =
     method === 'GET' || typeof window === 'undefined' || options.signal
-      ? await send(method, url, options)
+      ? await sendWithAuth(method, url, options)
       : await dedupe(dedupeKey(method, url, options), () =>
-          send(method, url, options),
+          sendWithAuth(method, url, options),
         );
 
   // 본문 없는 성공(204 등)은 { data: null } 로 보고 스키마(z.null())로 확인한다

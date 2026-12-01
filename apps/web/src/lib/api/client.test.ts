@@ -24,7 +24,7 @@ async function captureError(promise: Promise<unknown>) {
 }
 
 beforeEach(() => {
-  vi.stubEnv('NEXT_PUBLIC_API_URL', 'https://api.test/v1');
+  vi.stubEnv('API_URL', 'https://api.test');
   vi.stubGlobal('fetch', fetchMock);
 });
 
@@ -47,7 +47,7 @@ describe('api', () => {
     });
   });
 
-  it('기본 주소 뒤에 경로를 붙이고, 비어 있는 쿼리 값은 빼고 배열은 같은 키로 여러 번 붙인다', async () => {
+  it('브라우저에서는 같은 출처의 /api/v1 뒤에 경로를 붙이고, 비어 있는 쿼리 값은 빼고 배열은 같은 키로 여러 번 붙인다', async () => {
     fetchMock.mockResolvedValueOnce(respond(200, { data: [] }));
 
     await api.get('/items', z.array(itemSchema), {
@@ -55,7 +55,7 @@ describe('api', () => {
     });
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      'https://api.test/v1/items?page=1&tag=a&tag=b',
+      `${window.location.origin}/api/v1/items?page=1&tag=a&tag=b`,
     );
   });
 
@@ -200,6 +200,7 @@ describe('api', () => {
     ]);
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://api.test/api/v1/items');
   });
 
   it('본문 없는 성공 응답은 z.null() 스키마로 받는다', async () => {
