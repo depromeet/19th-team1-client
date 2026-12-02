@@ -3,8 +3,8 @@ import { Geist_Mono } from 'next/font/google';
 // 시안 글꼴 — 화면에 나온 글자 묶음만 받는다(결정 기록 0007)
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
-import { Providers } from './providers';
-import './globals.css';
+import { Providers } from '@/app/providers';
+import '@/app/globals.css';
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',

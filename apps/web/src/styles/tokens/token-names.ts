@@ -6,7 +6,7 @@ import type {
 } from './figma-tokens.schema.ts';
 
 /**
- * Figma 토큰 → CSS 이름 · 값 규칙. `tokens.css` 를 만드는 생성기와 미리 보기 화면이 같이 쓴다.
+ * Figma 토큰 → CSS 이름 · 값 규칙. `tokens.css` 를 만드는 생성기가 쓴다.
  * (Node 가 이 폴더의 파일을 바로 돌리므로 상대 import 에 `.ts` 를 붙인다)
  */
 

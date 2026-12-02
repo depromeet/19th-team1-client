@@ -17,7 +17,7 @@ paths:
 
 ## 배치
 
-- 기능 코드는 `src/features/<도메인>/` 안에 먼저 둔다. 두 기능 이상이 실제로 같이 쓰면 `src/lib` · `src/components` 로 올린다 (C-06).
+- 기능 코드는 `src/features/<도메인>/` 안에 먼저 둔다. 두 기능 이상이 실제로 같이 쓰면 `src/lib` · `src/components` 로 올린다. 시안의 공용 부품 · 아이콘은 처음부터 `src/components/`(아이콘은 `icons/`) (C-06).
 - `page.tsx` · `layout.tsx` 는 조합만 한다. 상태·핸들러는 기능 컴포넌트로 (C-14).
 - 순수 함수는 기능 폴더의 `utils.ts` 하나에 모은다. 새로 만들기 전에 있는 것을 찾는다 (C-07 · C-08).
 - 경로 문자열은 상수 한 곳에서 꺼낸다. 경로·쿼리 키·응답 필드를 바꾸면 쓰는 곳을 같은 PR 에서 함께 고친다 (C-11).
@@ -36,6 +36,13 @@ paths:
 - 중첩 삼항 대신 변수나 `Record` 매핑. `&&` 앞에는 boolean 만 — `count > 0 &&` (C-19). 메모이제이션은 필요할 때만, 쓰면 이유 주석 (C-20).
 - 핸들러는 `handle` + 동사(+ 명사), 이벤트 props 는 `on` + 동사, Props 타입은 `<컴포넌트>Props`. 핸들러는 한 줄이면 그 자리에, 두 줄·비동기면 함수로. Next 파일 밖은 named export (C-21).
 - 모달은 부모가 `useState<T | null>` 로 "대상이 있으면 열림" (C-22).
+
+## 공용 컴포넌트 (`src/components/`)
+
+- 시안 컴포넌트 세트 하나 = 코드 컴포넌트 하나. 시안 변형 속성은 같은 이름의 유니온 props, 상태 속성은 HTML · ARIA 상태로 (C-57).
+- HTML 요소 하나를 감싸면 `ComponentProps<'요소'>` 를 받아 펼친다. 아이콘만 있는 버튼은 `aria-label` 필수 (C-58).
+- 글자는 `children`, 자리가 정해진 꾸밈은 `leading` · `trailing` 슬롯 (C-59). `className` 은 자리 잡기만, `cn(부품, className)` (C-60).
+- 칸이 여럿인 부품은 부모가 `value` 를 쥐고 칸은 별도 파일 — 점 표기 금지 (C-61). 값을 바꾸면 `value` · `onValueChange` (C-62).
 
 ## 서버 데이터 (React Query)
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cn } from './cn';
+import { cn } from '@/lib/cn';
 
 describe('cn', () => {
   it('조건이 거짓인 클래스는 빠진다', () => {

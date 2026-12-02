@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { ApiError } from './api-error';
-import { api } from './client';
+import { ApiError } from '@/lib/api/api-error';
+import { api } from '@/lib/api/client';
 
 const itemSchema = z.object({ id: z.number(), title: z.string() });
 
