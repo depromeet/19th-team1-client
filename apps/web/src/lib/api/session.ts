@@ -15,6 +15,9 @@ export const refreshResultSchema = z.object({
 
 export type RefreshResult = z.infer<typeof refreshResultSchema>;
 
+// 재발급 · 로그아웃이 응답 없이 멈추면 그동안 401 을 받은 요청이 모두 기다린다 — API 클라이언트 기본값과 같게 끊는다
+const SESSION_REQUEST_TIMEOUT_MS = 10_000;
+
 // 동시에 여러 요청이 401 을 받아도 재발급은 한 번만 한다 — 리프레시 토큰은 쓸 때마다 바뀌어서,
 // 같은 토큰으로 두 번 부르면 늦은 쪽은 이미 폐기된 토큰을 보낸다
 let refreshing: Promise<string | null> | null = null;
@@ -36,7 +39,10 @@ async function requestRefresh(): Promise<string | null> {
   let response: Response;
   try {
     // 서버 API 가 아니라 우리 Next 라우트라 api 클라이언트(C-52)를 쓰지 않는다
-    response = await fetch(url, { method: 'POST' });
+    response = await fetch(url, {
+      method: 'POST',
+      signal: AbortSignal.timeout(SESSION_REQUEST_TIMEOUT_MS),
+    });
   } catch (error) {
     throw ApiError.fromNetwork(error, url);
   }
@@ -69,7 +75,10 @@ export async function logout() {
   const url = AUTH_ROUTES.logout;
   try {
     // 서버 API 가 아니라 우리 Next 라우트라 api 클라이언트(C-52)를 쓰지 않는다
-    const response = await fetch(url, { method: 'POST' });
+    const response = await fetch(url, {
+      method: 'POST',
+      signal: AbortSignal.timeout(SESSION_REQUEST_TIMEOUT_MS),
+    });
     if (!response.ok)
       throw ApiError.fromResponse(
         response.status,
