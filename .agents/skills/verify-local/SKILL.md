@@ -12,7 +12,8 @@ description: 로컬에서 이번 변경이 실제로 도는지 확인한다. 바
    ```bash
    pnpm --filter <워크스페이스> lint
    pnpm --filter <워크스페이스> typecheck
-   pnpm --filter @team1/web exec vitest related --run <바뀐 웹 파일>   # 웹 소스를 고쳤으면
+   pnpm --filter @team1/web exec vitest related --run --project unit <바뀐 웹 파일>   # 웹 소스를 고쳤으면
+   pnpm test:stories                                                    # 공용 부품 · 스토리를 고쳤으면(실제 브라우저)
    pnpm test:hooks                                                      # scripts/ 를 고쳤으면
    ```
 3. **쓰는 곳** — 바뀐 파일이 내보내는 것(함수 · 컴포넌트 · 훅 · 타입 · 상수 · 경로 · 쿼리 키)의 이름·인자·반환·동작이 바뀌었으면, 그것을 쓰는 곳을 찾는다(`git grep -n "<이름>"`, 웹과 `packages/shared` 를 쓰는 앱까지).
