@@ -14,7 +14,7 @@ export const AUTH_BASE_PATH = '/auth';
 
 /**
  * 인증을 맡는 Next 라우트 핸들러(BFF). 리프레시 토큰 쿠키는 `Path=/auth` 라 이 아래로만 실린다.
- * 서버 API(`/api/v1/*`)와 겹치지 않게 `/auth` 에 둔다 — 결정 기록 0008.
+ * 서버 API(`/api/v1/*`)와 겹치지 않게 `/auth` 에 둔다 — 결정 기록 0011.
  */
 export const AUTH_ROUTES = {
   /** GET — 카카오 인가 화면으로 보낸다. `?next=` 는 로그인 뒤 갈 곳 */

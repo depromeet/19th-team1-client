@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { AUTH_BASE_PATH, AUTH_ROUTES } from '@/lib/auth/routes';
 
-// 인증 라우트(BFF)가 심는 쿠키 — 결정 기록 0008.
+// 인증 라우트(BFF)가 심는 쿠키 — 결정 기록 0011.
 // 모두 httpOnly 라 스크립트가 못 읽는다. 로컬(http)에서는 Secure 를 붙이면 브라우저가 받지 않아 https 일 때만 붙인다.
 
 /** 리프레시 토큰. `/auth/*` 요청에만 실린다 */
