@@ -30,18 +30,18 @@ pnpm install
 
 ## 명령어
 
-| 명령                | 내용                              |
-| ------------------- | --------------------------------- |
-| `pnpm dev:web`      | 웹 개발 서버 (`localhost:3000`)   |
-| `pnpm dev:mobile`   | Expo 개발 서버                    |
-| `pnpm lint`         | 전체 린트                         |
-| `pnpm typecheck`    | 전체 타입 검사                    |
-| `pnpm build`        | 전체 빌드                         |
-| `pnpm test`         | 전체 단위 테스트 (Vitest)         |
-| `pnpm test:e2e`     | 웹 E2E 테스트 (Playwright)        |
-| `pnpm storybook`    | 공용 부품 보기 (`localhost:6006`) |
-| `pnpm test:stories` | 스토리를 실제 브라우저에서 시험   |
-| `pnpm format`       | 전체 포맷                         |
+| 명령                | 내용                                  |
+| ------------------- | ------------------------------------- |
+| `pnpm dev:web`      | 웹 개발 서버 (`localhost:3000`)       |
+| `pnpm dev:mobile`   | Expo 개발 서버                        |
+| `pnpm lint`         | 전체 린트                             |
+| `pnpm typecheck`    | 전체 타입 검사                        |
+| `pnpm build`        | 전체 빌드                             |
+| `pnpm test`         | 전체 단위 테스트 (Vitest)             |
+| `pnpm test:e2e`     | 웹 E2E 테스트 (Playwright)            |
+| `pnpm storybook`    | 공용 컴포넌트 보기 (`localhost:6006`) |
+| `pnpm test:stories` | 스토리를 실제 브라우저에서 시험       |
+| `pnpm format`       | 전체 포맷                             |
 
 E2E · 스토리 시험을 처음 돌리기 전에 브라우저를 한 번 설치한다:
 `pnpm --filter @team1/web exec playwright install chromium webkit`.

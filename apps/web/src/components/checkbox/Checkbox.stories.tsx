@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Checkbox } from '@/components/checkbox/Checkbox';
 
 const meta = {
-  title: '부품/Checkbox',
+  title: '컴포넌트/Checkbox',
   component: Checkbox,
 } satisfies Meta<typeof Checkbox>;
 

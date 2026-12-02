@@ -18,7 +18,7 @@ function TabsExample() {
 }
 
 const meta = {
-  title: '부품/Tabs',
+  title: '컴포넌트/Tabs',
   component: TabsExample,
 } satisfies Meta<typeof TabsExample>;
 

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ListCell } from '@/components/list-cell/ListCell';
 
 const meta = {
-  title: '부품/ListCell',
+  title: '컴포넌트/ListCell',
   component: ListCell,
 } satisfies Meta<typeof ListCell>;
 

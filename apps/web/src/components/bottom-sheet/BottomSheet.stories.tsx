@@ -45,7 +45,7 @@ function WithdrawSheet() {
 }
 
 const meta = {
-  title: '부품/BottomSheet',
+  title: '컴포넌트/BottomSheet',
   component: WithdrawSheet,
 } satisfies Meta<typeof WithdrawSheet>;
 

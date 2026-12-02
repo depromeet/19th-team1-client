@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Divider } from '@/components/divider/Divider';
 
 const meta = {
-  title: '부품/Divider',
+  title: '컴포넌트/Divider',
   component: Divider,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Divider>;

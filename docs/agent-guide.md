@@ -91,10 +91,10 @@ Claude Code 와 Codex 로 이 레포를 작업할 때 무엇이 자동으로 걸
 - Vercel 프로젝트 관리자: @sikkzz — 환경 변수 · 도메인 · 빌드 로그 · 되돌리기는 관리자에게 요청한다.
 - 환경 변수를 새로 쓰면 `.env.example` 에 적고 PR 본문에 알린다. Vercel 에는 관리자가 넣는다.
 
-## 공용 부품 Storybook (Chromatic)
+## 공용 컴포넌트 Storybook (Chromatic)
 
 - PR · `dev` 에 푸시하면 `.github/workflows/chromatic.yml` 이 Storybook 을 Chromatic 에 올린다(결정 기록 0010). PR 에 Chromatic 검사 두 줄(UI Tests · UI Review)이 붙고, 거기서 그 PR 의 Storybook 주소 · 바뀐 스토리 사진 비교로 간다.
-- UI Tests 는 아직 PR 을 막지 않는다 — 부품 모양이 바뀌었으면 Chromatic 에서 "승인"해 새 기준으로 삼는다. 의도하지 않은 변경이면 고친다.
+- UI Tests 는 아직 PR 을 막지 않는다 — 컴포넌트 모양이 바뀌었으면 Chromatic 에서 "승인"해 새 기준으로 삼는다. 의도하지 않은 변경이면 고친다.
 - 토큰 `CHROMATIC_PROJECT_TOKEN` 은 레포 Secrets 에 있다. 없으면 워크플로가 건너뛴다. 포크 PR 에서는 돌지 않는다.
 - 로컬에서는 `pnpm storybook`(http://localhost:6006).
 

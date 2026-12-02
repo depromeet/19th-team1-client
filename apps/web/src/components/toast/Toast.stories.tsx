@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Toast } from '@/components/toast/Toast';
 
 const meta = {
-  title: '부품/Toast',
+  title: '컴포넌트/Toast',
   component: Toast,
 } satisfies Meta<typeof Toast>;
 

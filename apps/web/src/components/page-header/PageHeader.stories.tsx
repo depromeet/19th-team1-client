@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { PageHeader } from '@/components/page-header/PageHeader';
 
 const meta = {
-  title: '부품/PageHeader',
+  title: '컴포넌트/PageHeader',
   component: PageHeader,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof PageHeader>;

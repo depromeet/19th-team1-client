@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { TopNavigation } from '@/components/top-navigation/TopNavigation';
 
 const meta = {
-  title: '부품/TopNavigation',
+  title: '컴포넌트/TopNavigation',
   component: TopNavigation,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof TopNavigation>;

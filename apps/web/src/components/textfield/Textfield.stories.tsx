@@ -5,7 +5,7 @@ import { SendFillIcon } from '@/components/icons/SendFillIcon';
 import { Textfield } from '@/components/textfield/Textfield';
 
 const meta = {
-  title: '부품/Textfield',
+  title: '컴포넌트/Textfield',
   component: Textfield,
 } satisfies Meta<typeof Textfield>;
 

@@ -4,7 +4,7 @@ import { Menu } from '@/components/menu/Menu';
 import { MenuItem } from '@/components/menu/MenuItem';
 
 const meta = {
-  title: '부품/Menu',
+  title: '컴포넌트/Menu',
   component: Menu,
 } satisfies Meta<typeof Menu>;
 

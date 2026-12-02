@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { TextButton } from '@/components/text-button/TextButton';
 
 const meta = {
-  title: '부품/TextButton',
+  title: '컴포넌트/TextButton',
   component: TextButton,
 } satisfies Meta<typeof TextButton>;
 

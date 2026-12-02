@@ -6,7 +6,7 @@ import { BubbleFillIcon } from '@/components/icons/BubbleFillIcon';
 import { BubbleIcon } from '@/components/icons/BubbleIcon';
 
 const meta = {
-  title: '부품/BottomNav',
+  title: '컴포넌트/BottomNav',
   component: BottomNav,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof BottomNav>;

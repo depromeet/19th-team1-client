@@ -6,7 +6,7 @@ import { SendFillIcon } from '@/components/icons/SendFillIcon';
 import { Textarea } from '@/components/textarea/Textarea';
 
 const meta = {
-  title: '부품/Textarea',
+  title: '컴포넌트/Textarea',
   component: Textarea,
 } satisfies Meta<typeof Textarea>;
 

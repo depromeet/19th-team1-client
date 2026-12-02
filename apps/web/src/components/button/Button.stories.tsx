@@ -5,7 +5,7 @@ import { PlusIcon } from '@/components/icons/PlusIcon';
 import { SendFillIcon } from '@/components/icons/SendFillIcon';
 
 const meta = {
-  title: '부품/Button',
+  title: '컴포넌트/Button',
   component: Button,
 } satisfies Meta<typeof Button>;
 

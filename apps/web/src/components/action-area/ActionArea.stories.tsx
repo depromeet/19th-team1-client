@@ -4,7 +4,7 @@ import { ActionArea } from '@/components/action-area/ActionArea';
 import { Button } from '@/components/button/Button';
 
 const meta = {
-  title: '부품/ActionArea',
+  title: '컴포넌트/ActionArea',
   component: ActionArea,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ActionArea>;

@@ -4,7 +4,7 @@ import { ContentBadge } from '@/components/content-badge/ContentBadge';
 import { CircleExclamationIcon } from '@/components/icons/CircleExclamationIcon';
 
 const meta = {
-  title: '부품/ContentBadge',
+  title: '컴포넌트/ContentBadge',
   component: ContentBadge,
 } satisfies Meta<typeof ContentBadge>;
 

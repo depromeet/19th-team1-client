@@ -1,4 +1,4 @@
-// 공용 부품의 모양을 보는 Storybook(결정 기록 0010). 스토리는 부품 폴더 안 `*.stories.tsx` 에 둔다(0009)
+// 공용 컴포넌트의 모양을 보는 Storybook(결정 기록 0010). 스토리는 컴포넌트 폴더 안 `*.stories.tsx` 에 둔다(0009)
 import type { StorybookConfig } from '@storybook/nextjs-vite';
 
 const config: StorybookConfig = {

@@ -1,8 +1,8 @@
 name: Chromatic
 
-# 공용 부품 Storybook 을 Chromatic 에 올린다(결정 기록 0010).
+# 공용 컴포넌트 Storybook 을 Chromatic 에 올린다(결정 기록 0010).
 # 한 번 실행에 세 가지가 같이 돈다 — 브랜치 · PR 마다 Storybook 주소(Publish), 바뀐 스토리 사진 비교(UI Tests), 디자이너 리뷰(UI Review).
-# UI Tests 는 아직 PR 을 막지 않는다(exitZeroOnChanges) — 부품이 임시 시안 값이라 바뀔 때마다 Chromatic 에서 승인만 한다.
+# UI Tests 는 아직 PR 을 막지 않는다(exitZeroOnChanges) — 컴포넌트가 임시 시안 값이라 바뀔 때마다 Chromatic 에서 승인만 한다.
 # 시안이 디자인 시스템에 등록되면 이 값을 빼고 룰셋에서 필수 검사로 건다.
 on:
   pull_request:

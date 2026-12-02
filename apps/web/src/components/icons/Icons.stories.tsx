@@ -60,7 +60,7 @@ function IconGallery() {
 }
 
 const meta = {
-  title: '부품/Icons',
+  title: '컴포넌트/Icons',
   component: IconGallery,
 } satisfies Meta<typeof IconGallery>;
 

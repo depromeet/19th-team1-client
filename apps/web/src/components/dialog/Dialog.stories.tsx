@@ -48,7 +48,7 @@ function DialogExample({
 }
 
 const meta = {
-  title: '부품/Dialog',
+  title: '컴포넌트/Dialog',
   component: DialogExample,
 } satisfies Meta<typeof DialogExample>;
 
