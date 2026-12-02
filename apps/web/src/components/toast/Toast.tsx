@@ -4,7 +4,7 @@
  * 바탕은 `Surface/Neutral/Inverse`(= gray-850) 52% — 시안은 여기에 흐림(`iOS/Materials/Chrome`)과 파랑 5% 를 겹치는데, 흐림 값 · 파랑 토큰이 없어 옮기지 않았다.
  * - Positive: `circleCheckFill` · `Foreground/Positive/Primary`
  * - Cautionary: `triangleExclamationFill` · `Foreground/Cautionary/Primary`
- * 아이콘 색은 시안 사진(2243:5182 · 2242:38782)에서 확인했다. 띄우고 닫는 시간은 시안에 없어 이 부품은 모양만 그린다.
+ * 아이콘 색은 시안 사진(2243:5182 · 2242:38782)에서 확인했다. 띄우고 닫는 시간은 시안에 없어 이 컴포넌트는 모양만 그린다.
  */
 import type { ComponentProps, ComponentType } from 'react';
 
