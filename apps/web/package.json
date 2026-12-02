@@ -8,8 +8,11 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --project unit",
+    "test:stories": "vitest run --project storybook",
     "test:e2e": "playwright test",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
     "tokens": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/styles/tokens/build-tokens.ts"
   },
   "dependencies": {
@@ -26,6 +29,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/nextjs-vite": "^10.6.9",
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/react-query-devtools": "^5.107.1",
     "@team1/eslint-config": "workspace:*",
@@ -37,10 +42,14 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/browser": "^5.1.0",
+    "@vitest/browser-playwright": "^5.1.0",
     "eslint": "catalog:",
     "jsdom": "^31.0.0",
+    "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",
     "typescript": "catalog:",
+    "vite": "^8.3.8",
     "vitest": "^5.1.0"
   }
 }

@@ -9,15 +9,14 @@
 
 - `components/` 안은 시안 컴포넌트 세트마다 폴더 하나를 둔다. 폴더 이름은 세트 이름의 kebab-case(C-38) — `Button/Button` → `button/`, `Tab/Tab` → `tabs/`.
   - 컴포넌트 파일 · 테스트 · 스토리를 한 폴더에 둔다(C-33): `button/Button.tsx` · `Button.test.tsx` · `Button.stories.tsx`.
-  - 칸으로 나뉜 컴포넌트(C-61)은 부모 폴더에 같이 둔다: `tabs/Tabs.tsx` · `tabs/Tab.tsx`, `menu/Menu.tsx` · `menu/MenuItem.tsx`.
+  - 칸으로 나뉜 컴포넌트(C-61)는 부모 폴더에 같이 둔다: `tabs/Tabs.tsx` · `tabs/Tab.tsx`, `menu/Menu.tsx` · `menu/MenuItem.tsx`.
   - 두 컴포넌트가 같이 쓰는 훅은 처음 만든 컴포넌트 폴더에 두고 다른 컴포넌트가 가져다 쓴다(`dialog/useModalDialog.ts` ← `bottom-sheet/BottomSheet.tsx`).
   - 묶음 `index.ts` 를 만들지 않는다. 가져올 때는 `@/components/button/Button` 처럼 파일까지 쓴다(C-09 · C-10).
   - 아이콘은 그대로 `components/icons/` 하나에 평평하게 둔다.
 - 컴포넌트 테스트는 동작이 있는 컴포넌트에만 쓴다 — 기준은 C-47 "공용 컴포넌트" 줄. 클래스만 바꾸는 모양 컴포넌트는 테스트하지 않는다.
-- 모양(시안 변형마다 어떻게 보이나)은 **Storybook 스토리로 본다 — 추가 예정**이다. 시안 변형 하나 = 스토리 하나(C-57)로, 모든 공용 컴포넌트에 둔다.
-  - 들이는 것은 따로 한다: 버전 · Next 16 과의 호환 · 스토리를 테스트로 다시 쓰는 방법을 확인해 결정 기록(C-41)을 남긴다.
-  - 붙기 전까지 모양은 작업한 사람이 화면에서 확인한다. 확인용 페이지는 커밋하지 않는다.
-  - 붙일 때 함께 할 것: 지운 디자인 시스템 미리 보기(색 · 글자 토큰)를 스토리 페이지로 되살리기, 모달(`Dialog` · `BottomSheet`)을 실제 브라우저에서 여닫는 확인 — 지금 테스트는 jsdom 에 `showModal` 이 없어 흉내로 본다.
+- 모양(시안 변형마다 어떻게 보이나)은 **Storybook 스토리로 본다**. 시안 변형 하나 = 스토리 하나(C-57)로, 모든 공용 컴포넌트에 둔다.
+  - 들이는 방법 · 버전 · 스토리를 브라우저 테스트로 돌리는 방식은 결정 기록 0010(#18).
+  - 확인용 페이지는 만들어도 커밋하지 않는다 — 보여 줄 것은 스토리로.
 
 ## 왜
 

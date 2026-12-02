@@ -93,5 +93,7 @@ export default defineConfig([
     'playwright-report/**',
     'test-results/**',
     'e2e/.results/**',
+    // Storybook 빌드 결과
+    'storybook-static/**',
   ]),
 ]);
