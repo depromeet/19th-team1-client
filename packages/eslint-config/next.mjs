@@ -31,6 +31,28 @@ export default defineConfig([
     },
   },
   {
+    // 웹은 같은 폴더(./)도 @/ 로 가져온다 — 어디서 왔는지 경로 하나로 보이게 (C-09).
+    // 토큰 생성기는 node 가 직접 돌려 @/ 를 못 읽으므로 뺀다
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [
+      'src/styles/tokens/build-tokens.ts',
+      'src/styles/tokens/token-names.ts',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['./*', '../*'],
+              message: '상대 경로 대신 @/ 로 가져와 주세요 (C-09).',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // 누르는 것은 <button>·<Link> 로, 글자 없는 버튼엔 이름을 (C-42).
     // Next 설정은 jsx-a11y 중 aria 문법·alt 6개만 켠다 — 키보드·스크린리더로 못 누르는 요소는 여기서 막는다
     files: ['src/**/*.tsx'],

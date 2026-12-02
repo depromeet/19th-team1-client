@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
+import { ApiError } from '@/lib/api/api-error';
 import { getClientEnv } from '@/lib/env';
-
-import { ApiError } from './api-error';
 
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 

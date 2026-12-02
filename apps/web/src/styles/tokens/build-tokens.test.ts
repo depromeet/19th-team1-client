@@ -1,8 +1,12 @@
 // 잡으려는 실패: Figma 토큰을 CSS 로 옮기면서 값·이름이 시안과 어긋나거나, JSON 만 바꾸고 tokens.css 를 다시 만들지 않는 것
 import { describe, expect, it } from 'vitest';
 
-import { buildTokensCss, readFigmaTokens, readTokensCss } from './build-tokens';
-import type { FigmaTokens } from './figma-tokens.schema';
+import {
+  buildTokensCss,
+  readFigmaTokens,
+  readTokensCss,
+} from '@/styles/tokens/build-tokens';
+import type { FigmaTokens } from '@/styles/tokens/figma-tokens.schema';
 
 function tokens(overrides: Partial<FigmaTokens> = {}): FigmaTokens {
   return {
