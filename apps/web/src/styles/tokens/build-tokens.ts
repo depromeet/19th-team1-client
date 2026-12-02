@@ -147,7 +147,7 @@ export function buildTokensCss(tokens: FigmaTokens) {
     ...DISABLED_DEFAULTS.map((namespace) => `  --${namespace}-*: initial;`),
     '}',
     '',
-    '/* static — 클래스로 쓰지 않은 토큰도 변수로 늘 내보낸다(미리 보기 화면 · var() 로 읽는 곳) */',
+    '/* static — 클래스로 쓰지 않은 토큰도 변수로 늘 내보낸다(var() 로 읽는 곳) */',
     '@theme static {',
     ...theme,
     ...shadows,

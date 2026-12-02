@@ -19,18 +19,3 @@ export function getClientEnv(): ClientEnv {
   });
   return cached;
 }
-
-/**
- * 어느 배포에서 도는지 — Vercel 이 서버에 넣어 주는 값(`main` = production, 그 밖 브랜치 · PR = preview).
- * 로컬 개발 서버에는 없어서 `local` 로 둔다.
- */
-const deployEnvSchema = z
-  .enum(['production', 'preview', 'development'])
-  .optional()
-  .transform((value) => value ?? 'local');
-
-export type DeployEnv = z.infer<typeof deployEnvSchema>;
-
-export function getDeployEnv(): DeployEnv {
-  return deployEnvSchema.parse(process.env.VERCEL_ENV);
-}
