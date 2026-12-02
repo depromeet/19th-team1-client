@@ -29,13 +29,14 @@ export function BottomSheet({
   children,
   className,
 }: BottomSheetProps) {
-  const { ref, handleCancel } = useModalDialog(open, onOpenChange);
+  const { ref, handleCancel, handleClose } = useModalDialog(open, onOpenChange);
 
   return (
     <dialog
       ref={ref}
       aria-label={ariaLabel}
       onCancel={handleCancel}
+      onClose={handleClose}
       className={cn(
         // 휴대폰(sm 아래)은 폭 전체, 그보다 넓은 화면에서만 시안 화면 폭으로 묶는다
         // ⚠️ C-56 예외: 최대 폭 393(시안 화면 폭) 은 크기 토큰에 없어 시안 값 그대로 쓴다

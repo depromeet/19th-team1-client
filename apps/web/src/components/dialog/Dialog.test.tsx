@@ -1,4 +1,4 @@
-// 잡으려는 실패: open 을 올려도 모달로 열리지 않거나, Esc(cancel)가 부모에게 닫기를 알리지 않거나, 제목 · 설명이 창 이름으로 연결되지 않는 것
+// 잡으려는 실패: open 을 올려도 모달로 열리지 않거나, Esc(cancel) · 브라우저 닫힘(close)이 부모에게 닫기를 알리지 않거나, 제목 · 설명이 창 이름으로 연결되지 않는 것
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -65,5 +65,21 @@ describe('Dialog', () => {
       />,
     );
     expect(dialog).not.toHaveAttribute('open');
+  });
+
+  it('브라우저가 부모 모르게 닫으면(close) onOpenChange(false) 로 알린다', () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Dialog
+        open
+        onOpenChange={onOpenChange}
+        title="로그아웃할까요?"
+        description="설명"
+        actions={null}
+      />,
+    );
+
+    fireEvent(screen.getByRole('dialog'), new Event('close'));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });

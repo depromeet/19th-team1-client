@@ -30,7 +30,7 @@ export function Dialog({
   actions,
   className,
 }: DialogProps) {
-  const { ref, handleCancel } = useModalDialog(open, onOpenChange);
+  const { ref, handleCancel, handleClose } = useModalDialog(open, onOpenChange);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -40,6 +40,7 @@ export function Dialog({
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onCancel={handleCancel}
+      onClose={handleClose}
       className={cn(
         // 휴대폰(sm 아래)은 폭에 맞춰 늘고, 그보다 넓은 화면에서만 시안 폭으로 묶는다
         // ⚠️ C-56 예외: 최대 폭 353(= 시안 화면 393 − 좌우 20) 은 크기 토큰에 없어 시안 값 그대로 쓴다
