@@ -3,8 +3,8 @@ import { render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { BottomNav } from '@/components/BottomNav';
-import { BottomNavItem } from '@/components/BottomNavItem';
+import { BottomNav } from '@/components/bottom-nav/BottomNav';
+import { BottomNavItem } from '@/components/bottom-nav/BottomNavItem';
 import { BubbleFillIcon } from '@/components/icons/BubbleFillIcon';
 import { BubbleIcon } from '@/components/icons/BubbleIcon';
 import { BulbFillIcon } from '@/components/icons/BulbFillIcon';

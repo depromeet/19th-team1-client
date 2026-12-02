@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { ListCell } from '@/components/ListCell';
+import { ListCell } from '@/components/list-cell/ListCell';
 
 describe('ListCell', () => {
   it('글자를 이름으로 한 링크로 그린다', () => {

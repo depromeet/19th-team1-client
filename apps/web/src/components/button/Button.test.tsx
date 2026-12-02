@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Button } from '@/components/Button';
+import { Button } from '@/components/button/Button';
 import { SendFillIcon } from '@/components/icons/SendFillIcon';
 
 describe('Button', () => {
