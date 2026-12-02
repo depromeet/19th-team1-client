@@ -114,6 +114,7 @@
 ### C-06 새 코드는 기능 폴더 안에 먼저 둔다 · `초안` · `글`
 
 - 기준: `src/features/<도메인>/` 에 두고, 두 기능 이상이 **실제로** 같이 쓰게 되면 `src/lib` · `src/components` 로 올린다.
+- 예외: 시안이 공용 부품으로 그린 것(시안 컴포넌트 · 아이콘)은 처음부터 `src/components/` 에 둔다. 안은 단계 폴더 없이 평평하게, 아이콘만 `src/components/icons/` 로 묶는다. 시안의 도메인 부품(`Chat/*` 등)은 기능 폴더에 둔다(결정 기록 0008).
 - 왜: 미리 공용으로 빼면 한 곳에서만 쓰는 코드가 공용 폴더에 쌓이고, 고칠 때 영향 범위가 안 보인다.
 
 ### C-07 순수 함수는 기능 폴더의 `utils.ts` 하나에 모은다 · `초안` · `글`
@@ -129,11 +130,12 @@
 - 기준: 기능 폴더 `utils.ts` → `src/lib` 순으로 찾는다. 같으면 쓰고, 출력만 다르면 옵션을 더하고, 동작이 다르면 이름을 구분한다.
 - 왜: 날짜 포맷처럼 비슷한 함수가 여러 개 생기면 화면마다 표기가 갈라진다.
 
-### C-09 상위 폴더는 `@/` 절대 경로로 가져온다 · `초안` · `기계`
+### C-09 웹은 상대 경로 없이 `@/` 절대 경로로 가져온다 · `초안` · `기계`
 
-- 기준: 같은 폴더(`./`)만 상대 경로, 위는 `@/`.
-- 왜: `../../` 는 파일을 옮기면 깨지고 어디서 왔는지 안 보인다.
-- 기계: `no-restricted-imports`
+- 기준: 웹(`apps/web/src`)은 같은 폴더도 `./` 대신 `@/` 로 가져온다(`@/components/icons/SvgIcon`). 상대 경로(`./` · `../`)를 쓰지 않는다.
+  예외: node 가 직접 돌리는 토큰 생성기(`styles/tokens/build-tokens.ts` · `token-names.ts`)는 `@/` 를 못 읽어 `./` 를 쓴다. 앱(`apps/mobile`)은 경로 별칭이 없어 위 폴더(`../`)만 막는다.
+- 왜: `../../` 는 파일을 옮기면 깨지고, `./` 와 `@/` 가 섞이면 같은 파일을 두 모양으로 가져와 어디서 왔는지 한눈에 안 보인다.
+- 기계: `no-restricted-imports`(웹은 `./*` · `../*`, 공용 설정은 `../*`)
 
 ### C-10 `export *` 를 쓰지 않는다 · `초안` · `글`
 
@@ -274,6 +276,57 @@
   );
   ```
 
+## 공용 컴포넌트 (`src/components/`)
+
+시안의 공용 부품을 코드로 옮길 때의 모양이다. 어디에 두는지는 C-06 · 결정 기록 0008. 지금 부품은 전부 시안(디자인 시스템 등록 전)을 따라 만든 것이라 시안이 바뀌면 바뀐다(0008). 아래는 Radix · shadcn/ui · MUI 가 함께 쓰는 관례를 우리 말로 옮긴 것이다.
+
+### C-57 시안 컴포넌트 세트 하나는 코드 컴포넌트 하나, 시안 속성은 같은 이름의 props 로 · `초안` · `글`
+
+- 기준: Figma 컴포넌트 세트(`Button/Button`)는 코드 컴포넌트 하나다. 변형마다 다른 컴포넌트(`OutlinedButton`)를 만들지 않는다.
+  시안 변형 속성은 같은 이름의 유니온 props 로 받는다 — `Variant=Outlined, Size=Medium` → `variant: 'outlined'` · `size: 'medium'`. 같은 축을 boolean 여러 개(`outlined` · `solid`)로 받지 않는다.
+  시안의 상태 속성은 HTML · ARIA 상태로 옮긴다 — `Disable=True` → `disabled`, `Selected=True` → `aria-current` · `aria-selected`.
+  변형 클래스는 `Record<변형, string>` 표로 고른다(C-19). 시안에 변형이 하나뿐이면 props 를 만들지 않고, 두 번째 변형이 생길 때 더한다.
+- 왜: 시안과 코드의 이름이 같으면 시안이 바뀔 때 그대로 옮길 수 있다. boolean 여러 개는 `outlined solid` 처럼 말이 안 되는 조합을 허용한다.
+- 예시:
+  ```tsx
+  type ButtonVariant = 'solid' | 'outlined';
+  const VARIANT_CLASS: Record<ButtonVariant, string> = {
+    solid: 'bg-blue-500 text-white',
+    outlined: 'border border-gray-500/16 text-gray-900',
+  };
+  ```
+
+### C-58 HTML 요소 하나를 감싸는 부품은 그 요소의 속성을 그대로 받아 넘긴다 · `초안` · `예시`
+
+- 기준: `interface XProps extends ComponentProps<'button'>`(링크면 `ComponentProps<typeof Link>`)로 받고, 나머지 props 를 요소에 펼친다. `onClick` · `disabled` · `aria-*` · `ref` 를 다시 정의하지 않는다.
+  부품이 정하는 기본값(`type="button"`)은 받은 값이 없을 때만 쓴다. 아이콘만 있는 버튼은 `'aria-label'` 을 필수로 바꿔 받는다(C-42).
+  같은 모양을 링크와 버튼으로 둘 다 써야 하면 `asChild` 패턴(Radix `Slot`)을 쓴다 — 처음 필요할 때 C-41 결정 기록과 함께 들인다.
+- 왜: 속성을 하나씩 다시 정의하면 쓰는 쪽에 필요한 속성이 생길 때마다 부품을 고쳐야 하고, 접근성 속성이 빠지기 쉽다.
+- 예시: `apps/web/src/components/Button.tsx`
+
+### C-59 내용은 `children` 으로, 자리가 정해진 꾸밈은 슬롯 props 로 · `초안` · `글`
+
+- 기준: 부품의 글자는 `children` 으로 받는다(`<ListCell href=…>계정 정보</ListCell>`). 앞뒤 아이콘 · 배지처럼 자리가 정해진 것은 `leading` · `trailing`(`ReactNode`) 슬롯으로 받는다. `title` · `subtitle` · `rightText` 처럼 문자열 props 를 늘리지 않는다.
+  시안이 아이콘 크기를 정해 둔 부품(`Button` 의 아이콘 버튼 · 탭 칸)은 아이콘을 컴포넌트(`ComponentType<IconProps>`)로 받고 크기는 부품이 정한다.
+- 왜: 문자열 props 는 굵게 · 줄바꿈 · 링크 같은 꾸밈이 필요해질 때마다 props 가 하나씩 는다.
+
+### C-60 `className` 은 밖에서 자리를 잡을 때만, 부품 클래스 뒤에 `cn` 으로 합친다 · `초안` · `글`
+
+- 기준: 쓰는 쪽은 여백 · 폭 · 위치(`mt-16` · `w-full`)만 준다. 색 · 모양은 변형 props(C-57)로만 바꾼다. 부품은 `cn(부품 클래스, className)` 순서로 합쳐 밖의 값이 이기게 한다(C-30).
+- 왜: 밖에서 색을 덮으면 시안이 바뀌어도 그 화면만 옛 색으로 남는다.
+
+### C-61 여러 칸으로 된 부품은 부모가 선택 상태를 쥐고, 칸은 별도 파일로 내보낸다 · `초안` · `예시`
+
+- 기준: 탭 · 목록 · 메뉴처럼 칸이 여럿인 부품은 부모가 `value`(지금 고른 것)를 받고, 칸은 자기 `value`(또는 `href`)만 안다. 칸이 `isSelected` 를 따로 받지 않는다 — 부모가 Context 로 알려 준다.
+  칸은 `BottomNav` · `BottomNavItem` 처럼 파일을 나눠 내보낸다. 점 표기(`BottomNav.Item`)는 서버 컴포넌트에서 클라이언트 부품을 가져올 때 속성이 사라져 쓰지 않는다.
+- 왜: 칸마다 선택 여부를 계산해 넘기면 쓰는 곳마다 같은 비교를 반복하고, 둘이 켜지는 실수가 생긴다.
+- 예시: `apps/web/src/components/BottomNav.tsx` · `BottomNavItem.tsx`
+
+### C-62 값을 바꾸는 부품은 `value` · `onValueChange` 이름을 쓴다 · `초안` · `글`
+
+- 기준: 탭 · 토글 · 선택처럼 고른 값을 바꾸는 부품은 `value` + `onValueChange`(+ 처음 값만 주는 `defaultValue`)로 받는다. 네이티브 입력을 감싼 부품은 C-58 대로 `value` + `onChange` 를 그대로 쓴다.
+- 왜: 부품마다 `selected` · `onSelect` · `current` 처럼 이름이 갈리면 쓸 때마다 부품을 열어 봐야 한다.
+
 ## 서버 데이터 · 상태
 
 ### C-51 응답 타입은 Zod 스키마에서 꺼낸다 · `초안` · `글`
@@ -372,7 +425,7 @@
 
 ### C-56 색 · 간격 · 반경 · 그림자 · 글자는 디자인 토큰 클래스로 · `초안` · `기계`(일부)
 
-- 기준: 시안의 토큰 이름 그대로인 클래스를 쓴다 — `p-16` · `rounded-12` · `bg-gray-50` · `text-foreground-negative-primary` · `shadow-normal-small` · `typo-body-1-normal-bold`. 아이콘 · 컨트롤 크기는 `size-dimension-24` · `w-dimension-18` · `h-dimension-48`. 임의값(`p-[13px]` · `bg-[#fff]`)과 `var(--…)` 직접 참조를 쓰지 않는다 — 토큰을 데이터로 그리는 미리 보기(`features/design-system`)만 예외. 시안에 없는 값이 필요하면 디자인 파트에 묻는다.
+- 기준: 시안의 토큰 이름 그대로인 클래스를 쓴다 — `p-16` · `rounded-12` · `bg-gray-50` · `text-foreground-negative-primary` · `shadow-normal-small` · `typo-body-1-normal-bold`. 아이콘 · 컨트롤 크기는 `size-dimension-24` · `w-dimension-18` · `h-dimension-48`. 임의값(`p-[13px]` · `bg-[#fff]`)과 `var(--…)` 직접 참조를 쓰지 않는다. 시안에 없는 값이 필요하면 디자인 파트에 묻는다.
   토큰은 `apps/web/src/styles/tokens/tokens.css` 에 있고 손으로 고치지 않는다 — Figma 에서 내보낸 `figma-tokens.json` 을 바꾼 뒤 `pnpm --filter @team1/web tokens` 로 다시 만든다.
 - 왜: 숫자가 시안의 px 과 같아(`p-16` = 16px) 시안을 보고 그대로 옮길 수 있고, 시안이 바뀌면 토큰 한 곳만 바뀐다.
 - 기계(일부): 시안이 정하는 종류의 Tailwind 기본값(색 · 간격 · 반경 · 글자 크기 · 굵기 · 자간 · 행간 · 그림자)을 꺼서 시안 밖 값(`p-13` · `bg-red-500` · `rounded-lg` · `text-2xl` · `font-bold` · `shadow-md`)은 클래스가 생기지 않는다. 글자 크기 · 굵기 · 자간 · 행간은 `typo-*` 한 클래스로만 쓴다. 임의값과 Tailwind 가 따로 만드는 `leading-<간격>` · `leading-none` 은 막지 못한다.
