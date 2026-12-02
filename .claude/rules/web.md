@@ -17,7 +17,7 @@ paths:
 
 ## 배치
 
-- 기능 코드는 `src/features/<도메인>/` 안에 먼저 둔다. 두 기능 이상이 실제로 같이 쓰면 `src/lib` · `src/components` 로 올린다. 시안의 공용 부품 · 아이콘은 처음부터 `src/components/`(아이콘은 `icons/`) (C-06).
+- 기능 코드는 `src/features/<도메인>/` 안에 먼저 둔다. 두 기능 이상이 실제로 같이 쓰면 `src/lib` · `src/components` 로 올린다. 시안의 공용 부품 · 아이콘은 처음부터 `src/components/` — 시안 세트마다 폴더(`button/Button.tsx`), 아이콘은 `icons/` (C-06).
 - `page.tsx` · `layout.tsx` 는 조합만 한다. 상태·핸들러는 기능 컴포넌트로 (C-14).
 - 순수 함수는 기능 폴더의 `utils.ts` 하나에 모은다. 새로 만들기 전에 있는 것을 찾는다 (C-07 · C-08).
 - 경로 문자열은 상수 한 곳에서 꺼낸다. 경로·쿼리 키·응답 필드를 바꾸면 쓰는 곳을 같은 PR 에서 함께 고친다 (C-11).
@@ -43,6 +43,7 @@ paths:
 - HTML 요소 하나를 감싸면 `ComponentProps<'요소'>` 를 받아 펼친다. 아이콘만 있는 버튼은 `aria-label` 필수 (C-58).
 - 글자는 `children`, 자리가 정해진 꾸밈은 `leading` · `trailing` 슬롯 (C-59). `className` 은 자리 잡기만, `cn(부품, className)` (C-60).
 - 칸이 여럿인 부품은 부모가 `value` 를 쥐고 칸은 별도 파일 — 점 표기 금지 (C-61). 값을 바꾸면 `value` · `onValueChange` (C-62).
+- 칸 부품 · 테스트 · (추가 예정) 스토리는 세트 폴더 안에, `index.ts` 없이 파일까지 가져온다. 테스트는 동작이 있는 부품만 — 모양은 Storybook 스토리로 (C-47 · 결정 기록 0009).
 
 ## 서버 데이터 (React Query)
 
@@ -59,7 +60,7 @@ paths:
 ## 스타일
 
 - Tailwind. 조건부 클래스는 `cn()` (`@/lib/cn`) 으로 합친다 (C-30). 클래스 순서는 Prettier 가 정렬한다.
-- 색 · 간격 · 반경 · 그림자 · 글자 · 크기는 시안 이름 그대로인 토큰 클래스로(`p-16` · `bg-gray-50` · `typo-body-1-normal-bold` · `size-dimension-24`). 임의값 · `var(--…)` 직접 참조 금지, `tokens.css` 는 생성 파일 (C-56).
+- 색 · 간격 · 반경 · 그림자 · 글자 · 크기는 시안 이름 그대로인 토큰 클래스로(`p-16` · `bg-gray-50` · `typo-body-1-normal-bold` · `size-dimension-24`). 임의값 · `var(--…)` 직접 참조 금지, `tokens.css` 는 생성 파일. 없는 토큰 클래스(`min-h-dimension-*`)는 오류 없이 무시되니 처음 쓰는 이름은 `tokens.css` 에서 확인 (C-56).
 
 ## 접근성
 
