@@ -18,6 +18,7 @@ description: 작업 브랜치를 dev 로 PR 올린다. 이슈 확인 → 브랜�
    gh pr create --base <대상> --title "<커밋 규칙대로>" --body-file <채운 본문> --label <type>
    ```
    - 대상은 `dev`. 아직 병합 안 된 다른 PR 위에 쌓은 브랜치만 그 앞 브랜치를 대상으로 하고, 본문 "선행 PR" 칸을 채운다(앞 PR 이 병합되면 `rebase-dev` 가 대상을 `dev` 로 바꾼다).
+     쌓은 PR 은 **Draft 로 올린다**(`--draft`) — 대상이 기능 브랜치라 `dev` 룰셋이 걸리지 않아, Draft 가 아니면 앞 PR 보다 먼저 병합될 수 있다. 대상을 처음부터 `dev` 로 두지 않는다(먼저 병합되면 리뷰 안 끝난 앞 PR 코드까지 들어간다).
    - 제목은 병합 커밋 제목이 된다 — `<type>(<scope>): <한글 내용>`. 라벨은 type 과 같게 — 레포 라벨은 `feat` · `fix` · `refactor` · `style` · `docs` · `chore` · `test` 이고, 그 밖의 type(`ci` · `build` · `perf` · `revert`)은 `chore` 로 단다(`gh label list`).
    - "확인 방법"은 리뷰어가 그대로 따라 할 명령·경로로 — 병합 뒤 `verify-dev` 가 이 칸을 그대로 하나씩 확인한다. PR 을 열면 Vercel 이 미리보기 주소를 PR 에 단다 — 화면이 바뀌었으면 그 주소에서 볼 경로를 적는다.
    - "리뷰 포인트"에 기준(`C-xx`)에서 어긋난 채 남긴 것을 번호와 이유로 적는다.
