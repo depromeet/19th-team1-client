@@ -7,14 +7,15 @@
  */
 import { useSearchParams } from 'next/navigation';
 
+import { Toast } from '@/components/toast/Toast';
+import { KakaoLoginButton } from '@/features/auth/components/KakaoLoginButton';
 import {
   LOGIN_ERROR_MESSAGES,
   LOGIN_NOTICE_MESSAGES,
-  toKakaoLoginPath,
   toLoginErrorCode,
+  toKakaoLoginPath,
   toLoginNotice,
 } from '@/features/auth/utils';
-import { clearAccessToken } from '@/lib/api/access-token';
 import { toSafeNextPath } from '@/lib/api/session-routes';
 
 export function LoginPanel() {
@@ -35,7 +36,7 @@ export function LoginPanel() {
 
       <div className="flex flex-col gap-14 px-20 pt-12 pb-48">
         {notice !== null && (
-          <LoginToast message={LOGIN_NOTICE_MESSAGES[notice]} />
+          <Toast variant="positive">{LOGIN_NOTICE_MESSAGES[notice]}</Toast>
         )}
         {errorCode !== null && (
           <p
@@ -45,36 +46,8 @@ export function LoginPanel() {
             {LOGIN_ERROR_MESSAGES[errorCode]}
           </p>
         )}
-        {/* 라우트 핸들러로 가는 이동이라 <Link>(미리 가져오기 · 화면 안 이동)가 아니라 <a> 다.
-            누르는 순간 남아 있던 액세스 토큰을 지운다 — 다른 계정으로 로그인해도 앞 계정의 토큰이 쓰이지 않게.
-            시안은 노란 버튼 — 그 색 토큰이 없어 시안 값 받기 전 지금 버튼 색으로 둔다 */}
-        <a
-          href={kakaoLoginPath}
-          onClick={clearAccessToken}
-          className="inline-flex h-dimension-48 items-center justify-center rounded-12 bg-gray-900 typo-body-1-normal-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 active:bg-gray-700"
-        >
-          카카오로 시작하기
-        </a>
+        <KakaoLoginButton href={kakaoLoginPath} />
       </div>
     </main>
-  );
-}
-
-interface LoginToastProps {
-  message: string;
-}
-
-/**
- * 버튼 위 안내(시안 Toast/Toast). 시안의 체크 아이콘은 아직 내보내지 않아 빠져 있고,
- * 바탕색은 시안 값 받기 전 가까운 회색 토큰이다. 사라지는 시간은 시안에 없어 그대로 둔다.
- */
-function LoginToast({ message }: LoginToastProps) {
-  return (
-    <p
-      role="status"
-      className="rounded-16 bg-gray-500 p-16 typo-body-1-normal-medium text-white"
-    >
-      {message}
-    </p>
   );
 }
