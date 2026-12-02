@@ -3,9 +3,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
+import { getAccessToken, setAccessToken } from '@/lib/api/access-token';
 import { api } from '@/lib/api/client';
-import { getAccessToken, setAccessToken } from '@/lib/auth/access-token';
-import { AUTH_ROUTES } from '@/lib/auth/routes';
+import { AUTH_ROUTES } from '@/lib/api/session-routes';
 
 const itemSchema = z.object({ id: z.number() });
 

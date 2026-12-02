@@ -1,8 +1,8 @@
 // 잡으려는 실패: 로그아웃 뒤 토큰이 남음, 로그아웃이 실패했는데 "로그아웃했어요." 화면으로 감
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getAccessToken, setAccessToken } from '@/lib/auth/access-token';
-import { logout } from '@/lib/auth/session';
+import { getAccessToken, setAccessToken } from '@/lib/api/access-token';
+import { logout } from '@/lib/api/session';
 
 const fetchMock = vi.fn<typeof fetch>();
 const assignMock = vi.fn();

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
+import { getAccessToken } from '@/lib/api/access-token';
 import { ApiError } from '@/lib/api/api-error';
-import { getAccessToken } from '@/lib/auth/access-token';
-import { expireSession, refreshAccessToken } from '@/lib/auth/session';
+import { expireSession, refreshAccessToken } from '@/lib/api/session';
 import { getApiUrl } from '@/lib/env';
 
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';

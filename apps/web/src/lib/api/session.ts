@@ -1,9 +1,12 @@
 import { z } from 'zod';
 
+import { clearAccessToken, setAccessToken } from '@/lib/api/access-token';
 import { ApiError } from '@/lib/api/api-error';
-import { clearAccessToken, setAccessToken } from '@/lib/auth/access-token';
-import { AUTH_ROUTES } from '@/lib/auth/routes';
-import { toLoggedOutLoginPath, toLoginPath } from '@/lib/auth/utils';
+import {
+  AUTH_ROUTES,
+  toLoggedOutLoginPath,
+  toLoginPath,
+} from '@/lib/api/session-routes';
 
 /** `/auth/refresh` 성공 응답. 리프레시 토큰은 httpOnly 쿠키라 본문에 없다 */
 export const refreshResultSchema = z.object({

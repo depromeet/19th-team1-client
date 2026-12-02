@@ -10,11 +10,12 @@ import { useSearchParams } from 'next/navigation';
 import {
   LOGIN_ERROR_MESSAGES,
   LOGIN_NOTICE_MESSAGES,
+  toKakaoLoginPath,
   toLoginErrorCode,
   toLoginNotice,
 } from '@/features/auth/utils';
-import { clearAccessToken } from '@/lib/auth/access-token';
-import { toKakaoLoginPath, toSafeNextPath } from '@/lib/auth/utils';
+import { clearAccessToken } from '@/lib/api/access-token';
+import { toSafeNextPath } from '@/lib/api/session-routes';
 
 export function LoginPanel() {
   const searchParams = useSearchParams();

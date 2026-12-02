@@ -5,7 +5,7 @@ import {
   buildKakaoAuthorizeUrl,
   toKakaoRedirectUri,
 } from '@/features/auth/utils';
-import { toSafeNextPath } from '@/lib/auth/utils';
+import { toSafeNextPath } from '@/lib/api/session-routes';
 import { getKakaoRestApiKey } from '@/lib/env';
 
 /**

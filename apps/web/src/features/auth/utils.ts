@@ -5,8 +5,9 @@ import {
   LOGIN_NOTICES,
   LOGIN_PATH,
   type LoginNotice,
-} from '@/lib/auth/routes';
-import { toSafeNextPath } from '@/lib/auth/utils';
+  toSafeNextPath,
+  withNextPath,
+} from '@/lib/api/session-routes';
 
 /**
  * 로그인이 실패해 로그인 화면으로 돌아올 때 `?error=` 에 싣는 값. 서버 `AuthError` 의 코드를 그대로 쓴다.
@@ -96,4 +97,9 @@ export function buildKakaoAuthorizeUrl({
     state,
   }).toString();
   return url.toString();
+}
+
+/** 카카오 로그인을 시작하는 주소 — 로그인 화면의 버튼이 연다 */
+export function toKakaoLoginPath(next: string): string {
+  return withNextPath(AUTH_ROUTES.kakaoLogin, next);
 }

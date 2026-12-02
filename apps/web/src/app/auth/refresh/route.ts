@@ -17,7 +17,7 @@ import {
 } from '@/features/auth/server/responses';
 import { ApiError } from '@/lib/api/api-error';
 import { api } from '@/lib/api/client';
-import type { RefreshResult } from '@/lib/auth/session';
+import type { RefreshResult } from '@/lib/api/session';
 
 /**
  * 리프레시 쿠키로 서버에서 새 토큰 쌍을 받아, 리프레시는 쿠키로 바꿔 심고 액세스만 본문으로 준다.

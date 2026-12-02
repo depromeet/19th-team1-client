@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { LoginPanel } from '@/features/auth/components/LoginPanel';
-import { getAccessToken, setAccessToken } from '@/lib/auth/access-token';
+import { getAccessToken, setAccessToken } from '@/lib/api/access-token';
 
 const searchParams = vi.hoisted(() => ({ current: new URLSearchParams() }));
 

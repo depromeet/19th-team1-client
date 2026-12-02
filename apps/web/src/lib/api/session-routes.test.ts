@@ -1,11 +1,7 @@
 // 잡으려는 실패: 로그인 뒤 다른 사이트로 보내는 열린 리다이렉트, 로그인 화면 · 인증 경로로 돌아와 맴돌기
 import { describe, expect, it } from 'vitest';
 
-import {
-  toKakaoLoginPath,
-  toLoginPath,
-  toSafeNextPath,
-} from '@/lib/auth/utils';
+import { toLoginPath, toSafeNextPath } from '@/lib/api/session-routes';
 
 describe('toSafeNextPath', () => {
   it('사이트 안의 경로는 쿼리까지 그대로 둔다', () => {
@@ -33,11 +29,10 @@ describe('toSafeNextPath', () => {
 describe('로그인 주소', () => {
   it('돌아갈 곳을 next 로 싣는다', () => {
     expect(toLoginPath('/items?tab=1')).toBe('/login?next=%2Fitems%3Ftab%3D1');
-    expect(toKakaoLoginPath('/items')).toBe('/auth/kakao/login?next=%2Fitems');
   });
 
   it('돌아갈 곳이 첫 화면이거나 안전하지 않으면 next 를 붙이지 않는다', () => {
     expect(toLoginPath('/')).toBe('/login');
-    expect(toKakaoLoginPath('https://evil.com')).toBe('/auth/kakao/login');
+    expect(toLoginPath('https://evil.com')).toBe('/login');
   });
 });

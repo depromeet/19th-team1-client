@@ -15,7 +15,7 @@ import {
   toLoginErrorPath,
 } from '@/features/auth/utils';
 import { api } from '@/lib/api/client';
-import { toLoginPath, toSafeNextPath } from '@/lib/auth/utils';
+import { toLoginPath, toSafeNextPath } from '@/lib/api/session-routes';
 
 /** 카카오 인가 화면에서 사용자가 "취소"를 누르면 오는 값 */
 const KAKAO_USER_CANCELLED = 'access_denied';
