@@ -9,7 +9,7 @@
 
 - `components/` 안은 시안 컴포넌트 세트마다 폴더 하나를 둔다. 폴더 이름은 세트 이름의 kebab-case(C-38) — `Button/Button` → `button/`, `Tab/Tab` → `tabs/`.
   - 컴포넌트 파일 · 테스트 · 스토리를 한 폴더에 둔다(C-33): `button/Button.tsx` · `Button.test.tsx` · `Button.stories.tsx`.
-  - 칸으로 나뉜 컴포넌트(C-61)은 부모 폴더에 같이 둔다: `tabs/Tabs.tsx` · `tabs/Tab.tsx`, `menu/Menu.tsx` · `menu/MenuItem.tsx`.
+  - 칸으로 나뉜 컴포넌트(C-61)는 부모 폴더에 같이 둔다: `tabs/Tabs.tsx` · `tabs/Tab.tsx`, `menu/Menu.tsx` · `menu/MenuItem.tsx`.
   - 두 컴포넌트가 같이 쓰는 훅은 처음 만든 컴포넌트 폴더에 두고 다른 컴포넌트가 가져다 쓴다(`dialog/useModalDialog.ts` ← `bottom-sheet/BottomSheet.tsx`).
   - 묶음 `index.ts` 를 만들지 않는다. 가져올 때는 `@/components/button/Button` 처럼 파일까지 쓴다(C-09 · C-10).
   - 아이콘은 그대로 `components/icons/` 하나에 평평하게 둔다.
