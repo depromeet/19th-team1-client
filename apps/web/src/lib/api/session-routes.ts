@@ -1,12 +1,8 @@
 // 세션이 오가는 경로 — 인증 라우트(BFF)와, 세션이 끝나면 API 클라이언트가 보내는 로그인 화면 주소.
 // API 클라이언트(401 → 재발급 → 로그인 화면)가 써야 해서 기반 코드인 lib/api 에 둔다.
-// 화면 경로(HOME_PATH · LOGIN_PATH)는 화면 경로 상수 파일이 생기면 그쪽으로 합친다(C-11).
+// 화면 경로(첫 화면 · 로그인 화면)는 화면 경로 상수 `ROUTES` 에서 꺼낸다(C-11).
 
-/** 첫 화면 — 로그인 뒤 돌아갈 곳이 없거나 안전하지 않을 때 간다 */
-export const HOME_PATH = '/';
-
-/** 로그인 화면 */
-export const LOGIN_PATH = '/login';
+import { ROUTES } from '@/lib/routes';
 
 /** 로그인 화면에 띄울 안내 — `?notice=` 값. 로그아웃 뒤 "로그아웃했어요." 토스트(시안 COMMON-01) */
 export const LOGIN_NOTICES = { loggedOut: 'logged-out' } as const;
@@ -42,13 +38,13 @@ const SAME_ORIGIN_PROBE = 'http://same-origin.invalid';
  */
 export function toSafeNextPath(value: string | null | undefined): string {
   if (value === null || value === undefined || !value.startsWith('/'))
-    return HOME_PATH;
+    return ROUTES.home;
   const resolved = new URL(value, SAME_ORIGIN_PROBE);
-  if (resolved.origin !== SAME_ORIGIN_PROBE) return HOME_PATH;
+  if (resolved.origin !== SAME_ORIGIN_PROBE) return ROUTES.home;
   const path = `${resolved.pathname}${resolved.search}${resolved.hash}`;
-  if (path.startsWith('//')) return HOME_PATH;
-  if (isUnder(path, LOGIN_PATH) || isUnder(path, AUTH_BASE_PATH))
-    return HOME_PATH;
+  if (path.startsWith('//')) return ROUTES.home;
+  if (isUnder(path, ROUTES.login) || isUnder(path, AUTH_BASE_PATH))
+    return ROUTES.home;
   return path;
 }
 
@@ -62,16 +58,16 @@ function isUnder(path: string, base: string) {
 /** `path` 뒤에 `?next=` 를 붙인다. 돌아갈 곳이 첫 화면이거나 안전하지 않으면 붙이지 않는다 */
 export function withNextPath(path: string, next: string) {
   const safeNext = toSafeNextPath(next);
-  if (safeNext === HOME_PATH) return path;
+  if (safeNext === ROUTES.home) return path;
   return `${path}?${new URLSearchParams({ next: safeNext }).toString()}`;
 }
 
 /** 로그인 화면 주소 — 로그인 뒤 `next` 로 돌아온다 */
 export function toLoginPath(next: string): string {
-  return withNextPath(LOGIN_PATH, next);
+  return withNextPath(ROUTES.login, next);
 }
 
 /** 로그아웃 뒤 가는 로그인 화면 — "로그아웃했어요." 를 띄운다 */
 export function toLoggedOutLoginPath(): string {
-  return `${LOGIN_PATH}?${new URLSearchParams({ notice: LOGIN_NOTICES.loggedOut }).toString()}`;
+  return `${ROUTES.login}?${new URLSearchParams({ notice: LOGIN_NOTICES.loggedOut }).toString()}`;
 }

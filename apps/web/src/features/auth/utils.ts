@@ -1,13 +1,12 @@
 import { ApiError } from '@/lib/api/api-error';
 import {
   AUTH_ROUTES,
-  HOME_PATH,
   LOGIN_NOTICES,
-  LOGIN_PATH,
   type LoginNotice,
   toSafeNextPath,
   withNextPath,
 } from '@/lib/api/session-routes';
+import { ROUTES } from '@/lib/routes';
 
 /**
  * 로그인이 실패해 로그인 화면으로 돌아올 때 `?error=` 에 싣는 값. 서버 `AuthError` 의 코드를 그대로 쓴다.
@@ -62,8 +61,8 @@ export function loginErrorCodeOf(error: unknown): LoginErrorCode {
 export function toLoginErrorPath(code: LoginErrorCode, next: string): string {
   const params = new URLSearchParams({ error: code });
   const safeNext = toSafeNextPath(next);
-  if (safeNext !== HOME_PATH) params.set('next', safeNext);
-  return `${LOGIN_PATH}?${params.toString()}`;
+  if (safeNext !== ROUTES.home) params.set('next', safeNext);
+  return `${ROUTES.login}?${params.toString()}`;
 }
 
 /**
