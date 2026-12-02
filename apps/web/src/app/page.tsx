@@ -1,7 +1,8 @@
+import { redirect } from 'next/navigation';
+
+import { ROUTES } from '@/lib/routes';
+
+// 첫 화면은 챗봇이다 (PRD COMMON-06)
 export default function Home() {
-  return (
-    <main className="flex min-h-dvh items-center justify-center">
-      <h1 className="typo-title-3-bold">준비 중</h1>
-    </main>
-  );
+  redirect(ROUTES.chat);
 }
