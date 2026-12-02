@@ -3,18 +3,14 @@
 import type { ReactNode } from 'react';
 
 import { QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 import { getQueryClient } from '@/lib/query/get-query-client';
 
+// React Query 개발 도구는 화면 아래 구석 버튼이 하단 탭을 가려 뺐다. 필요하면 `<ReactQueryDevtools />` 를 다시 넣는다
 export function Providers({ children }: { children: ReactNode }) {
   const queryClient = getQueryClient();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-      {/* 개발 중에만 화면 구석에 뜬다 — 배포 빌드에서는 그려지지 않는다 */}
-      <ReactQueryDevtools />
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
