@@ -178,6 +178,7 @@
 ### C-13 내보내는 컴포넌트는 파일당 하나, 파일 이름과 같게 · `초안` · `글`
 
 - 기준: 그 파일에서만 쓰는 비공개 하위 컴포넌트는 같은 파일에 둬도 된다. 길어지면 C-15 가 잡는다. 파일·폴더 이름 규칙은 C-38.
+- 예외: 스토리 파일(`*.stories.tsx`)은 Storybook 형식(CSF)을 따른다 — 스토리를 여러 개 내보내고, 스토리용 예시 래퍼(부모가 상태를 쥐는 `DialogExample` 등)는 내보내지 않고 같은 파일에 둔다(결정 기록 0010).
 - 왜: 파일 이름으로 찾을 수 있어야 한다. 못 찾으면 같은 컴포넌트를 또 만든다.
 
 ### C-14 `page.tsx` · `layout.tsx` 는 조합만 한다 · `초안` · `글`
@@ -254,7 +255,7 @@
 ### C-21 이름 — 핸들러는 `handle` + 동사, 이벤트 props 는 `on` + 동사, named export · `초안` · `글`
 
 - 기준: 주 동작이 하나면 `handleSubmit`, 둘 이상이면 명사까지(`handleDeleteItem`). 받는 쪽 props 는 `onSubmit` · `onDeleteItem`. Props 타입 이름은 `<컴포넌트>Props`.
-  Next 라우트 파일(`page` · `layout` 등) 밖은 named export.
+  Next 라우트 파일(`page` · `layout` 등) 밖은 named export. 예외: 스토리 파일(`*.stories.tsx`)은 Storybook 형식(CSF)대로 `export default meta` 가 있어야 한다(결정 기록 0010) — Storybook 이 읽는 파일이라 다른 코드가 가져오지 않는다.
   핸들러는 한 줄이면 그 자리에(`onClick={() => setOpen(true)}`), 두 줄 이상 · 비동기 · 여러 상태를 바꾸면 `handle…` 함수로 뺀다.
 - 왜: default export 는 가져오는 쪽이 아무 이름이나 붙여 사용처를 검색할 수 없다.
 
