@@ -9,7 +9,7 @@
 import Link from 'next/link';
 import type { ComponentProps, ComponentType } from 'react';
 
-import { useBottomNavValue } from '@/components/BottomNav';
+import { useBottomNavValue } from '@/components/bottom-nav/BottomNav';
 import type { IconProps } from '@/components/icons/SvgIcon';
 import { cn } from '@/lib/cn';
 
