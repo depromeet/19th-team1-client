@@ -30,18 +30,20 @@ pnpm install
 
 ## 명령어
 
-| 명령              | 내용                            |
-| ----------------- | ------------------------------- |
-| `pnpm dev:web`    | 웹 개발 서버 (`localhost:3000`) |
-| `pnpm dev:mobile` | Expo 개발 서버                  |
-| `pnpm lint`       | 전체 린트                       |
-| `pnpm typecheck`  | 전체 타입 검사                  |
-| `pnpm build`      | 전체 빌드                       |
-| `pnpm test`       | 전체 단위 테스트 (Vitest)       |
-| `pnpm test:e2e`   | 웹 E2E 테스트 (Playwright)      |
-| `pnpm format`     | 전체 포맷                       |
+| 명령                | 내용                              |
+| ------------------- | --------------------------------- |
+| `pnpm dev:web`      | 웹 개발 서버 (`localhost:3000`)   |
+| `pnpm dev:mobile`   | Expo 개발 서버                    |
+| `pnpm lint`         | 전체 린트                         |
+| `pnpm typecheck`    | 전체 타입 검사                    |
+| `pnpm build`        | 전체 빌드                         |
+| `pnpm test`         | 전체 단위 테스트 (Vitest)         |
+| `pnpm test:e2e`     | 웹 E2E 테스트 (Playwright)        |
+| `pnpm storybook`    | 공용 부품 보기 (`localhost:6006`) |
+| `pnpm test:stories` | 스토리를 실제 브라우저에서 시험   |
+| `pnpm format`       | 전체 포맷                         |
 
-E2E 를 처음 돌리기 전에 브라우저를 한 번 설치한다:
+E2E · 스토리 시험을 처음 돌리기 전에 브라우저를 한 번 설치한다:
 `pnpm --filter @team1/web exec playwright install chromium webkit`.
 E2E 는 3000 에 떠 있는 서버를 그대로 쓴다 — 우리 웹(`pnpm dev:web`)이 떠 있으면 끄지 않아도 된다.
 다른 프로젝트가 3000 을 쓰고 있으면 그 화면을 테스트하게 되니 `E2E_PORT=3001 pnpm test:e2e` 로 돌린다.

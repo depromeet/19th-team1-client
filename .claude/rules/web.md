@@ -43,7 +43,7 @@ paths:
 - HTML 요소 하나를 감싸면 `ComponentProps<'요소'>` 를 받아 펼친다. 아이콘만 있는 버튼은 `aria-label` 필수 (C-58).
 - 글자는 `children`, 자리가 정해진 꾸밈은 `leading` · `trailing` 슬롯 (C-59). `className` 은 자리 잡기만, `cn(컴포넌트, className)` (C-60).
 - 칸이 여럿인 컴포넌트는 부모가 `value` 를 쥐고 칸은 별도 파일 — 점 표기 금지 (C-61). 값을 바꾸면 `value` · `onValueChange` (C-62).
-- 칸 컴포넌트 · 테스트 · (추가 예정) 스토리는 세트 폴더 안에, `index.ts` 없이 파일까지 가져온다. 테스트는 동작이 있는 컴포넌트만 — 모양은 Storybook 스토리로 (C-47 · 결정 기록 0009).
+- 칸 컴포넌트 · 테스트 · 스토리(`*.stories.tsx`)는 세트 폴더 안에, `index.ts` 없이 파일까지 가져온다. 테스트는 동작이 있는 컴포넌트만 — 모양은 Storybook 스토리로, 시안 변형 하나 = 스토리 하나 · 시안 문구 (C-47 · 결정 기록 0009 · 0010).
 
 ## 서버 데이터 (React Query)
 

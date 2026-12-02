@@ -48,6 +48,7 @@ GitHub 에서 읽거나(`gh api repos/depromeet/<레포>/contents/<경로>`) 옆
 | `pnpm lint` · `pnpm typecheck` · `pnpm test` | 전체 린트 · 타입 검사 · 단위 테스트        |
 | `pnpm --filter @team1/web <명령>`            | 웹만 (예: `pnpm --filter @team1/web test`) |
 | `pnpm test:e2e`                              | 웹 E2E (Playwright)                        |
+| `pnpm storybook` · `pnpm test:stories`       | 공용 부품 Storybook · 스토리 브라우저 시험 |
 | `pnpm test:hooks`                            | 위험 명령 막기 훅 시험                     |
 
 - 웹 패키지 추가: `pnpm --filter @team1/web add <패키지>`. 앱 패키지는 `apps/mobile` 에서 `npx expo install <패키지>`.
