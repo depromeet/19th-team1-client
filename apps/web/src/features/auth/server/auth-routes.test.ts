@@ -91,8 +91,9 @@ describe('GET /auth/kakao/login', () => {
     expect(location.searchParams.get('response_type')).toBe('code');
 
     const state = location.searchParams.get('state') ?? '';
-    const saved = response.cookies.get('team1_oauth_state')?.value ?? '';
-    expect(JSON.parse(saved)).toEqual({ state, next: '/items' });
+    const saved = response.cookies.get('team1_oauth_state');
+    if (saved === undefined) throw new Error('state 쿠키를 심지 않았다');
+    expect(JSON.parse(saved.value)).toEqual({ state, next: '/items' });
     expect(setCookieOf(response)).toMatch(/HttpOnly/i);
   });
 });
@@ -107,14 +108,21 @@ describe('GET /auth/kakao/callback', () => {
       }),
     );
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
       'https://api.test/api/v1/auth/kakao/login',
+      expect.anything(),
     );
-    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(
-      // 카카오 인가 요청에 보낸 것과 같은 콜백 주소를 같이 보낸다
-      JSON.stringify({
-        code: 'c1',
-        redirectUri: `${ORIGIN}/auth/kakao/callback`,
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      expect.anything(),
+      expect.objectContaining({
+        body:
+          // 카카오 인가 요청에 보낸 것과 같은 콜백 주소를 같이 보낸다
+          JSON.stringify({
+            code: 'c1',
+            redirectUri: `${ORIGIN}/auth/kakao/callback`,
+          }),
       }),
     );
     expect(response.headers.get('location')).toBe(`${ORIGIN}/items`);
@@ -228,8 +236,12 @@ describe('POST /auth/refresh', () => {
       }),
     );
 
-    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(
-      JSON.stringify({ refreshToken: 'old' }),
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      expect.anything(),
+      expect.objectContaining({
+        body: JSON.stringify({ refreshToken: 'old' }),
+      }),
     );
     expect(await response.json()).toEqual({
       data: { accessToken: 'access-1' },
@@ -316,8 +328,10 @@ describe('POST /auth/logout', () => {
     );
 
     expect(response.status).toBe(204);
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
       'https://api.test/api/v1/auth/logout',
+      expect.anything(),
     );
     expect(refreshCookieOf(response)).toMatchObject({
       value: '',

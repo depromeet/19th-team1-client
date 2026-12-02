@@ -27,7 +27,11 @@ describe('logout', () => {
 
     await logout();
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('/auth/logout');
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      '/auth/logout',
+      expect.anything(),
+    );
     expect(getAccessToken()).toBeNull();
     expect(assignMock).toHaveBeenCalledWith('/login?notice=logged-out');
   });
@@ -53,7 +57,7 @@ describe('시간 제한', () => {
     await logout().catch(() => undefined);
 
     for (const [, init] of fetchMock.mock.calls) {
-      expect(init?.signal).toBeInstanceOf(AbortSignal);
+      expect(init).toMatchObject({ signal: expect.any(AbortSignal) });
     }
   });
 

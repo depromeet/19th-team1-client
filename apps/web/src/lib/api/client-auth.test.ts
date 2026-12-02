@@ -24,8 +24,12 @@ const UNAUTHORIZED = {
 };
 
 function authHeaderOf(call: number) {
-  const headers = fetchMock.mock.calls[call]?.[1]?.headers;
-  return new Headers(headers).get('Authorization');
+  const args = fetchMock.mock.calls[call];
+  if (args === undefined) throw new Error(`${call}번째 요청이 없다`);
+  const [, init] = args;
+  return new Headers(init === undefined ? undefined : init.headers).get(
+    'Authorization',
+  );
 }
 
 function isRefresh(input: Parameters<typeof fetch>[0]) {
@@ -70,7 +74,11 @@ describe('api 인증', () => {
 
     await expect(api.get('/items/1', itemSchema)).resolves.toEqual({ id: 1 });
 
-    expect(isRefresh(fetchMock.mock.calls[1]?.[0] ?? '')).toBe(true);
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      2,
+      AUTH_ROUTES.refresh,
+      expect.anything(),
+    );
     expect(authHeaderOf(2)).toBe('Bearer new-token');
     expect(getAccessToken()).toBe('new-token');
   });
@@ -79,7 +87,9 @@ describe('api 인증', () => {
     fetchMock.mockImplementation(async (input, init) => {
       if (isRefresh(input))
         return respond(200, { data: { accessToken: 'new-token' } });
-      const auth = new Headers(init?.headers).get('Authorization');
+      const auth = new Headers(
+        init === undefined ? undefined : init.headers,
+      ).get('Authorization');
       return auth === 'Bearer new-token'
         ? respond(200, { data: { id: 1 } })
         : respond(401, UNAUTHORIZED);

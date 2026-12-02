@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const saved = readOAuthStateCookie(request);
   // 쿠키 값도 밖에서 온 입력이다 — 심을 때 검사했어도 꺼낼 때 다시 본다
-  const next = toSafeNextPath(saved?.next);
+  const next = toSafeNextPath(saved === null ? null : saved.next);
 
   const redirect = (path: string) => {
     const response = NextResponse.redirect(

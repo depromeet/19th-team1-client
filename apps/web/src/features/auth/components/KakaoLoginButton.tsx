@@ -3,14 +3,14 @@
  * 이 화면에서만 쓰는 브랜드 버튼이고 인증 라우트로 가는 링크(`<a>`)라 공용 `Button`(`<button>` 만, 노랑 변형 없음)을 쓰지 않는다.
  * 크기는 공용 `Button` Large 와 같다(높이 48 · 모서리 14 · 좌우 20), 글자는 시안대로 Medium.
  */
-import type { ComponentProps, MouseEvent } from 'react';
+import type { ComponentProps } from 'react';
 
 import { clearAccessToken } from '@/lib/api/access-token';
 import { cn } from '@/lib/cn';
 
 interface KakaoLoginButtonProps extends Omit<
   ComponentProps<'a'>,
-  'children' | 'href'
+  'children' | 'href' | 'onClick'
 > {
   /** 카카오 로그인을 시작하는 인증 라우트 주소 */
   href: string;
@@ -19,17 +19,12 @@ interface KakaoLoginButtonProps extends Omit<
 export function KakaoLoginButton({
   href,
   className,
-  onClick,
   ...props
 }: KakaoLoginButtonProps) {
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    clearAccessToken();
-    onClick?.(event);
-  };
-
   return (
     // 라우트 핸들러로 가는 이동이라 <Link>(미리 가져오기 · 화면 안 이동)가 아니라 <a> 다.
-    // 누르는 순간 남아 있던 액세스 토큰을 지운다 — 다른 계정으로 로그인해도 앞 계정의 토큰이 쓰이지 않게
+    // 누르는 순간 남아 있던 액세스 토큰을 지운다 — 다른 계정으로 로그인해도 앞 계정의 토큰이 쓰이지 않게.
+    // 누를 때 할 일은 이것뿐이라 onClick 을 받지 않는다
     <a
       href={href}
       className={cn(
@@ -37,7 +32,7 @@ export function KakaoLoginButton({
         'inline-flex h-dimension-48 items-center justify-center rounded-[14px] bg-[#fae64d] px-20 typo-body-2-normal-medium text-[#1d1b13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900',
         className,
       )}
-      onClick={handleClick}
+      onClick={clearAccessToken}
       {...props}
     >
       카카오로 시작하기

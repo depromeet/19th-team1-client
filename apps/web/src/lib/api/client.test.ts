@@ -200,7 +200,11 @@ describe('api', () => {
     ]);
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://api.test/api/v1/items');
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      'https://api.test/api/v1/items',
+      expect.anything(),
+    );
   });
 
   it('본문 없는 성공 응답은 z.null() 스키마로 받는다', async () => {

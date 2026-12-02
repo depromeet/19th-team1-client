@@ -21,7 +21,8 @@ function isSecure(request: NextRequest) {
 }
 
 export function readRefreshCookie(request: NextRequest): string | null {
-  return request.cookies.get(REFRESH_COOKIE)?.value ?? null;
+  const cookie = request.cookies.get(REFRESH_COOKIE);
+  return cookie === undefined ? null : cookie.value;
 }
 
 /** 서버가 준 만료 시각에 맞춰 쿠키도 끝난다 — 서버 값이 바뀌어도 웹은 고칠 것이 없다 */
@@ -77,10 +78,10 @@ export function setOAuthStateCookie(
 
 /** 없거나 모양이 다르면 null — 콜백은 로그인 실패로 처리한다 */
 export function readOAuthStateCookie(request: NextRequest): OAuthState | null {
-  const raw = request.cookies.get(OAUTH_STATE_COOKIE)?.value;
-  if (raw === undefined) return null;
+  const cookie = request.cookies.get(OAUTH_STATE_COOKIE);
+  if (cookie === undefined) return null;
   try {
-    const parsed = oauthStateSchema.safeParse(JSON.parse(raw));
+    const parsed = oauthStateSchema.safeParse(JSON.parse(cookie.value));
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
