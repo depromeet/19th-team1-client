@@ -17,6 +17,8 @@ describe('toSafeNextPath', () => {
     ['다른 사이트 주소', 'https://evil.com'],
     ['프로토콜 생략 주소', '//evil.com'],
     ['역슬래시 주소', '/\\evil.com'],
+    ['URL 이 지우는 탭을 끼운 주소', '/\t/evil.com'],
+    ['URL 이 지우는 줄바꿈을 끼운 주소', '/\n/evil.com'],
     ['로그인 화면', '/login?next=/a'],
     ['인증 라우트', '/auth/kakao/callback'],
   ])('%s 이면 첫 화면으로 바꾼다', (_, value) => {
