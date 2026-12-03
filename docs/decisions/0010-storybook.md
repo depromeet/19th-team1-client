@@ -19,7 +19,7 @@
   - UI Tests 는 처음에 PR 을 막지 않는다(`exitZeroOnChanges`). 컴포넌트가 임시 시안 값이라 바뀔 때마다 승인만 한다 — 시안이 디자인 시스템에 등록되면 빼고 필수 검사로 건다.
   - `test:stories`(동작 — 모달 · 포커스 · 키보드)와 Chromatic UI Tests(모양 — 색 · 간격 · 글자)는 겹치지 않는다. C-47 "동작은 테스트, 모양은 스토리"의 모양 쪽을 기계가 본다.
   - 토큰은 레포 Secrets `CHROMATIC_PROJECT_TOKEN`. 없으면 워크플로가 건너뛰고, 포크 PR 에서는 돌지 않는다. 액션은 SHA 로 고정(v18.14.6, 7일 지난 판).
-- 두 작업은 **스토리가 가져다 쓰는 경로가 바뀔 때만** 돈다(PR · `dev` push 모두, #27) — 컴포넌트 · `src/lib` · 토큰 · `globals.css` · Storybook · 빌드 · 시험 설정 · 잠금 파일. 목록은 워크플로 `paths`.
+- 두 작업은 **스토리가 가져다 쓰는 경로가 바뀔 때만** 돈다(PR · `dev` push 모두, #27) — 컴포넌트 · `src/lib/cn.ts` · 토큰 · `globals.css` · Storybook · 빌드 · 시험 설정 · 잠금 파일. `next.config` 는 기능 PR 이 rewrites · 라우트로 자주 고쳐서 넣지 않는다 — images · compiler 처럼 그리기에 닿는 설정을 바꾸면 손으로 돌린다. 목록은 워크플로 `paths`.
   - 그 밖의 커밋은 스토리 모양이 같아서 Chromatic 은 가장 가까운 조상 빌드를 기준으로 그대로 쓴다. `dev` push 를 늘 돌릴 필요가 없다.
   - 스토리가 새 경로를 가져다 쓰기 시작하면 `paths` 두 목록에 같이 더한다. 놓친 것 같으면 Actions 화면에서 손으로 돌린다(`workflow_dispatch`).
   - `dev` push 는 커밋마다 실행 묶음을 나눈다 — 같은 묶음이면 연달아 병합될 때 대기 중인 실행이 다음 실행에 밀려 취소돼 그 병합의 기준 빌드가 빠진다.

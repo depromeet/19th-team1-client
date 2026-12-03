@@ -9,12 +9,15 @@ name: Storybook
 # (워크플로가 건너뛰어지면 필수 검사가 '대기'로 남아 병합이 막힌다).
 on:
   # 스토리 모양 · 동작을 바꿀 수 있는 경로만 — 스토리가 가져다 쓰는 곳(컴포넌트 · cn · 토큰 · 전역 CSS)과 빌드 · 시험 설정.
+  # src/lib 는 cn 만 — api · env 같은 나머지는 스토리가 쓰지 않는다.
+  # next.config 는 넣지 않는다 — 기능 PR 이 rewrites · 라우트로 자주 고치는데 스토리와 무관하다.
+  # Storybook Next 플러그인이 읽기는 하니, images · compiler 처럼 그리기에 닿는 설정을 바꾸면 손으로 돌린다.
   # 그 밖의 커밋은 모양이 같아서 Chromatic 은 가장 가까운 조상 빌드를 기준으로 그대로 쓴다.
   # 스토리가 새 경로를 가져다 쓰기 시작하면 두 목록에 같이 더한다.
   pull_request:
     paths:
       - apps/web/src/components/**
-      - apps/web/src/lib/**
+      - apps/web/src/lib/cn.ts
       - apps/web/src/styles/**
       - apps/web/src/app/globals.css
       - apps/web/.storybook/**
@@ -30,7 +33,7 @@ on:
     branches: [dev]
     paths:
       - apps/web/src/components/**
-      - apps/web/src/lib/**
+      - apps/web/src/lib/cn.ts
       - apps/web/src/styles/**
       - apps/web/src/app/globals.css
       - apps/web/.storybook/**
