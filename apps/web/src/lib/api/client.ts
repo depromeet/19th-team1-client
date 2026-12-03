@@ -58,12 +58,15 @@ function withTimeout(signal: AbortSignal | undefined, timeoutMs: number) {
     () => controller.abort(new DOMException('응답 시간 초과', 'TimeoutError')),
     timeoutMs,
   );
-  const abortByCaller = () => controller.abort(signal?.reason);
-  if (signal?.aborted) abortByCaller();
-  signal?.addEventListener('abort', abortByCaller, { once: true });
+  if (signal === undefined)
+    return { signal: controller.signal, cleanup: () => clearTimeout(timer) };
+
+  const abortByCaller = () => controller.abort(signal.reason);
+  if (signal.aborted) abortByCaller();
+  signal.addEventListener('abort', abortByCaller, { once: true });
   const cleanup = () => {
     clearTimeout(timer);
-    signal?.removeEventListener('abort', abortByCaller);
+    signal.removeEventListener('abort', abortByCaller);
   };
   return { signal: controller.signal, cleanup };
 }

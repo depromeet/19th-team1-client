@@ -41,8 +41,8 @@ const TABS = [
 export function MainTabBar() {
   const pathname = usePathname();
   // 아래 화면(/collection/…)에 있어도 그 탭을 켠다. 어느 탭도 아니면 빈 값 — 켜진 탭 없음
-  const value =
-    TABS.find((tab) => isRouteActive(pathname, tab.href))?.href ?? '';
+  const activeTab = TABS.find((tab) => isRouteActive(pathname, tab.href));
+  const value = activeTab === undefined ? '' : activeTab.href;
 
   return (
     <BottomNav aria-label="하단 탭" value={value} className="sticky bottom-0">

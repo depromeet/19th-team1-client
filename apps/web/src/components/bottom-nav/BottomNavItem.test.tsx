@@ -37,10 +37,14 @@ describe('BottomNav · BottomNavItem', () => {
 
     expect(selected).toHaveAttribute('aria-current', 'page');
     expect(unselected).not.toHaveAttribute('aria-current');
-    expect(selected.querySelector('svg')?.outerHTML).toBe(
+    const selectedIcon = selected.querySelector('svg');
+    const unselectedIcon = unselected.querySelector('svg');
+    if (selectedIcon === null || unselectedIcon === null)
+      throw new Error('탭에 아이콘이 없다');
+    expect(selectedIcon.outerHTML).toBe(
       renderToStaticMarkup(<BubbleFillIcon className="size-dimension-24" />),
     );
-    expect(unselected.querySelector('svg')?.outerHTML).toBe(
+    expect(unselectedIcon.outerHTML).toBe(
       renderToStaticMarkup(<BulbIcon className="size-dimension-24" />),
     );
   });

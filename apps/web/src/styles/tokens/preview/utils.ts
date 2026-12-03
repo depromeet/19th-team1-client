@@ -50,18 +50,24 @@ export function toPreview(tokens: FigmaTokens) {
   return {
     title: tokens.source.file,
     exportedAt: tokens.source.exportedAt,
-    colors: (color?.variables ?? []).map((v) => ({
-      name: v.name,
-      cssVar: cssName(v),
-      value: displayValue(v, color?.defaultMode ?? ''),
-    })),
-    statusModes: status?.modes ?? [],
-    statuses: (status?.variables ?? []).map((v) => ({
-      name: v.name,
-      cssVar: cssName(v),
-      className: semanticThemeName(v).replace('--color-', ''),
-      values: (status?.modes ?? []).map((mode) => displayValue(v, mode)),
-    })),
+    colors:
+      color === undefined
+        ? []
+        : color.variables.map((v) => ({
+            name: v.name,
+            cssVar: cssName(v),
+            value: displayValue(v, color.defaultMode),
+          })),
+    statusModes: status === undefined ? [] : status.modes,
+    statuses:
+      status === undefined
+        ? []
+        : status.variables.map((v) => ({
+            name: v.name,
+            cssVar: cssName(v),
+            className: semanticThemeName(v).replace('--color-', ''),
+            values: status.modes.map((mode) => displayValue(v, mode)),
+          })),
     scales: SCALE_GROUPS.map((group) => ({
       group,
       items: scaleVariables
