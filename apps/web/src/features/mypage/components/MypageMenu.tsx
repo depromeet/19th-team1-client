@@ -1,8 +1,10 @@
 /**
  * 마이페이지 메뉴 — 시안 `COMMON-04 / 마이페이지` 의 두 묶음 · 순서 · 이름 그대로, 줄은 공용 `ListCell`.
- * "고객센터 · 문의"는 갈 곳(시안 메뉴트리 "외부 링크")의 주소가 정해지면 더한다.
+ * "고객센터 · 문의"는 외부 링크로 가는 줄(PRD COMMON-04 확정)인데 주소가 PRD 논의라, 줄만 두고 누르면 아무 일도 없다.
+ * 주소가 정해지면 새 탭 외부 링크(`rel="noopener noreferrer"`, C-53)로 바꾼다. 줄 모양은 `LogoutMenuItem` 과 같다.
  * ⚠️ 임시 시안 값: 흰 카드 · 모서리 12 · 좌우 16 · 위아래 12 · 줄 사이 4 · 카드 사이 12 · 화면 좌우 20(카드 색은 시안에 변수 없음).
  */
+import { ChevronRightTightSmallIcon } from '@/components/icons/ChevronRightTightSmallIcon';
 import { ListCell } from '@/components/list-cell/ListCell';
 import { LogoutMenuItem } from '@/features/mypage/components/LogoutMenuItem';
 import { ROUTES } from '@/lib/routes';
@@ -25,6 +27,15 @@ export function MypageMenu() {
             <ListCell href={item.href}>{item.label}</ListCell>
           </li>
         ))}
+        <li>
+          <button
+            type="button"
+            className="flex w-full items-center gap-8 py-12 text-left typo-body-1-normal-medium text-gray-900 focus-visible:outline-2 focus-visible:outline-gray-900"
+          >
+            <span className="min-w-0 flex-1">고객센터 · 문의</span>
+            <ChevronRightTightSmallIcon className="h-dimension-16 w-auto shrink-0 text-gray-700/28" />
+          </button>
+        </li>
       </ul>
       <ul className={CARD_CLASS}>
         <li>
