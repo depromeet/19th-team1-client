@@ -5,9 +5,8 @@
  * 지금은 동의 상태를 이 화면 안에서만 바꾼다 — 동의 API 가 생기면 처음 상태를 받아오고, 창의 [철회하기] · [동의하기]가 API 를 부른다.
  * ⚠️ 임시: 시안 창은 설명이 점 목록 · 제목과 사이 12 인데 공용 `Dialog` 는 설명 한 칸 · 사이 6 이라,
  * 설명 칸 안에서 점 줄을 그리고 위 6 을 더 띄운다(점 위치 · 줄 사이 8 은 시안 사진에서 잰 값). `Dialog` 에 목록 칸이 생기면 옮긴다.
- * 자리 글자가 든 문장("…[업체 정책]에 따라…" · "…업체명으로…")도 시안 그대로 — 보내는 곳(OQ-25)이 정해지면 바꾼다.
- * "멈췄던 정리는 다시 시작돼요"는 시안 노트 "[결정 필요] PRD에 없음"이지만 문구 정본인 시안대로 둔다.
- * 철회 창 "취소"가 빨강(Negative)인 것은 시안 그대로(의도인지 디자인 확인 중). 철회함일 때 시안 상단 제목("외부 AI 전송 동의")은 PRD 와 달라 바꾸지 않았다.
+ * 창 문구는 시안 · PRD COMMON-03(12/3 확정) 그대로. 보내는 정보는 OQ-36 이 닫히면 맞춘다.
+ * 철회함일 때 시안 상단 제목("외부 AI 전송 동의")은 PRD 와 달라 바꾸지 않았다.
  */
 import { useState } from 'react';
 
@@ -24,7 +23,6 @@ interface ConsentAction {
   description: string;
   dialogTitle: string;
   dialogDescription: readonly string[];
-  cancelColor: 'negative' | 'assistive';
   confirmLabel: string;
   nextStatus: ConsentStatus;
 }
@@ -36,11 +34,10 @@ const ACTION: Record<ConsentStatus, ConsentAction> = {
       '철회는 탈퇴가 아니에요. 계정과 저장물, 대화는 그대로 남고 다시 동의하면 바로 쓸 수 있어요.',
     dialogTitle: '외부 AI 전송 동의를 철회할까요?',
     dialogDescription: [
-      '철회하면 새 링크 저장과 챗봇 질문을 쓸 수 없어요. 담아둔 정보와 대화는 그대로 볼 수 있어요. 다시 동의하면 바로 이전처럼 쓸 수 있어요.',
-      '철회는 앞으로 보내는 정보에만 적용돼요. 이미 보낸 정보는 [업체 정책]에 따라 처리돼요.',
-      '철회는 탈퇴가 아니에요. 데이터를 지우려면 회원 탈퇴를 이용해 주세요.',
+      '새 링크 저장과 챗봇 질문을 쓸 수 없어요. 정리 중인 정보는 정리가 멈춰요.',
+      '담아둔 정보와 대화는 그대로 볼 수 있고, 다시 동의하면 바로 이전처럼 쓸 수 있어요.',
+      '이미 보낸 정보에는 적용되지 않아요. 데이터를 지우려면 회원 탈퇴를 이용해 주세요.',
     ],
-    cancelColor: 'negative',
     confirmLabel: '철회하기',
     nextStatus: 'withdrawn',
   },
@@ -50,10 +47,9 @@ const ACTION: Record<ConsentStatus, ConsentAction> = {
       '지금은 외부 AI 전송이 멈춰 있어요. 계정과 저장물, 대화는 그대로 남아 있어요.',
     dialogTitle: '외부 AI 전송에 다시 동의할까요?',
     dialogDescription: [
-      '담아둔 정보를 정리하고 챗봇 답변을 만들 때 업체명으로 링크 내용, 메모, 질문을 보내요.',
-      '동의하면 링크 저장, 챗봇을 바로 다시 쓸 수 있어요. 멈췄던 정리는 다시 시작돼요.',
+      '담아둔 정보를 정리하고 챗봇 답변을 만들 때 Anthropic(Claude)와 Google(Gemini)로 링크 내용, 메모, 질문을 보내요.',
+      '동의하면 새 링크 저장과 챗봇 질문을 바로 다시 쓸 수 있어요. 멈춘 정리도 이어서 진행돼요.',
     ],
-    cancelColor: 'assistive',
     confirmLabel: '동의하기',
     nextStatus: 'agreed',
   },
@@ -106,7 +102,7 @@ export function ConsentSettings() {
         actions={
           <>
             <TextButton
-              color={action.cancelColor}
+              color="assistive"
               onClick={() => setIsDialogOpen(false)}
             >
               취소

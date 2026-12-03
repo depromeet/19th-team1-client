@@ -15,5 +15,4 @@ export const PLACEHOLDER_ACCOUNT = {
 /** 시안 `COMMON-03 / 개인정보 및 데이터 관리` 동의 카드 */
 export const PLACEHOLDER_CONSENT = {
   agreedAt: '2026.12.12',
-  recipient: '[업체명] · [국가]',
 };
