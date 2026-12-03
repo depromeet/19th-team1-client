@@ -1,4 +1,6 @@
-// 화면 내용은 채팅 작업에서 채운다 (이슈 #12 는 틀만)
+import { ChatScreen } from '@/features/chat/components/ChatScreen';
+
+// 챗봇 탭 — 하단 탭은 앱 틀 작업(#12)에서 붙는다
 export default function ChatPage() {
-  return <h1 className="sr-only">챗봇</h1>;
+  return <ChatScreen />;
 }
