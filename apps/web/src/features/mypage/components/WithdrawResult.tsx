@@ -1,14 +1,14 @@
 /**
- * 회원 탈퇴 결과 — 시안 `COMMON-04 / 회원 탈퇴 완료` · `회원 탈퇴 실패`(둘 다 시안 노트 "[PRD 수정]", PRD 에 아직 없음).
+ * 회원 탈퇴 결과 — 시안 `COMMON-04 / 회원 탈퇴 완료` · `회원 탈퇴 실패`(PRD COMMON-04 12/3 확정).
  * ⚠️ 임시: 시안 결과 안내 블록(그림 64 · 모서리 16, 그 아래 제목 · 설명 묶음 사이 12 — 가운데 · 사이 24 · 안쪽 32/20)을 옮긴 것 — 공용 부품이 생기면 바꾼다.
  * 그림은 시안이 자리 그림(이미지 채움)이라 자리만 `gray-100` 으로 둔다. 버튼 칸은 시안 `Bottom Action`(위 12 · 좌우 20 · 아래 20).
  */
 import { ActionArea } from '@/components/action-area/ActionArea';
 import { Button } from '@/components/button/Button';
 
-// [처음으로]가 갈 곳은 아직 정해지지 않아(시안에 없음) 동작을 붙이지 않았다
 interface WithdrawDoneProps {
   variant: 'done';
+  onGoHome: () => void;
 }
 
 interface WithdrawFailedProps {
@@ -51,7 +51,12 @@ export function WithdrawResult(props: WithdrawResultProps) {
       </div>
       {props.variant === 'done' ? (
         <div className="px-20 pt-12 pb-20">
-          <Button variant="solid" size="large" className="w-full">
+          <Button
+            variant="solid"
+            size="large"
+            className="w-full"
+            onClick={props.onGoHome}
+          >
             처음으로
           </Button>
         </div>

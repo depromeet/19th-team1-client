@@ -1,9 +1,13 @@
-// 잡으려는 실패: 사유를 고르지 않았는데 [탈퇴하기]가 눌리는 것, 사유를 다 풀었는데 켜진 채 남는 것, 확인 시트가 안 열리는 것
+// 잡으려는 실패: 사유를 고르지 않았는데 [탈퇴하기]가 눌리는 것, 사유를 다 풀었는데 켜진 채 남는 것, 확인 시트가 안 열리는 것,
+// 완료 [처음으로]가 로그인 화면으로 가지 않는 것
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WithdrawForm } from '@/features/mypage/components/WithdrawForm';
+
+const push = vi.hoisted(() => vi.fn());
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 
 // jsdom 은 dialog 의 showModal · close 가 없다 — open 속성만 바꾸는 흉내로 채운다(공용 Dialog 테스트와 같음)
 beforeEach(() => {
@@ -15,6 +19,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
     this.open = false;
   });
+  push.mockClear();
 });
 
 describe('WithdrawForm', () => {
@@ -67,5 +72,8 @@ describe('WithdrawForm', () => {
     expect(
       screen.getByRole('heading', { name: '회원 탈퇴가 완료됐어요!' }),
     ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '처음으로' }));
+    expect(push).toHaveBeenCalledWith('/login');
   });
 });
