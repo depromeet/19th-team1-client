@@ -28,6 +28,12 @@ export const teamRules = [
           message:
             '이중 단언(as unknown as)은 타입 검사를 건너뜁니다. 타입 가드나 변환 함수로 좁혀 주세요.',
         },
+        {
+          // ?. 는 "없으면 조용히 넘어간다"라서 정말 없어도 되는 곳인지 타입만 피한 곳인지 안 보인다 (C-04)
+          selector: 'ChainExpression',
+          message:
+            '옵셔널 체이닝(?.)은 쓰지 않습니다. 없을 수 있는 값은 위에서 === undefined · === null 로 끊어 주세요 (C-04).',
+        },
       ],
       // 상위 폴더 상대 경로는 파일을 옮기면 깨지고 어디서 왔는지 안 보인다 — 위는 별칭으로. 웹은 next.mjs 에서 같은 폴더(./)도 막는다 (C-09)
       'no-restricted-imports': [
