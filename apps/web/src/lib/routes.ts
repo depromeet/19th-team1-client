@@ -1,9 +1,10 @@
 /** 화면 경로는 여기서만 꺼낸다 (C-11) */
 export const ROUTES = {
+  // 첫 화면 — 챗봇으로 보낸다. 로그인 뒤 돌아갈 곳이 없거나 안전하지 않을 때도 여기로
+  home: '/',
   chat: '/chat',
   collection: '/collection',
   import: '/import',
-  // 화면은 카카오 로그인 작업(#11)에서 만든다
   login: '/login',
   mypage: '/mypage',
   mypageAccount: '/mypage/account',
