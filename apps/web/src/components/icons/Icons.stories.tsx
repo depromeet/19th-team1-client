@@ -13,6 +13,7 @@ import { ChevronLeftThickIcon } from '@/components/icons/ChevronLeftThickIcon';
 import { ChevronRightSmallIcon } from '@/components/icons/ChevronRightSmallIcon';
 import { ChevronRightTightSmallIcon } from '@/components/icons/ChevronRightTightSmallIcon';
 import { CircleCheckFillIcon } from '@/components/icons/CircleCheckFillIcon';
+import { CircleExclamationFillIcon } from '@/components/icons/CircleExclamationFillIcon';
 import { CircleExclamationIcon } from '@/components/icons/CircleExclamationIcon';
 import { MoreHorizontalIcon } from '@/components/icons/MoreHorizontalIcon';
 import { PlusIcon } from '@/components/icons/PlusIcon';
@@ -35,6 +36,7 @@ const ICONS: Record<string, ComponentType<IconProps>> = {
   ChevronRightTightSmallIcon,
   CircleCheckFillIcon,
   CircleExclamationIcon,
+  CircleExclamationFillIcon,
   MoreHorizontalIcon,
   PlusIcon,
   PlusThickIcon,

@@ -38,6 +38,24 @@ describe('Dialog', () => {
     expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalledOnce();
   });
 
+  it('설명이 없으면 설명 칸을 그리지 않고 창에 설명을 잇지 않는다', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={vi.fn()}
+        title="외부 AI 전송 동의가 필요해요."
+        description={null}
+        actions={null}
+      />,
+    );
+
+    const dialog = screen.getByRole('dialog', {
+      name: '외부 AI 전송 동의가 필요해요.',
+    });
+    expect(dialog).not.toHaveAttribute('aria-describedby');
+    expect(dialog.querySelector('p')).toBeNull();
+  });
+
   it('Esc(cancel)를 누르면 스스로 닫지 않고 onOpenChange(false) 를 부르며, open 이 내려가면 닫힌다', () => {
     const onOpenChange = vi.fn();
     const { rerender } = render(

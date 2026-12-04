@@ -3,7 +3,7 @@
 /**
  * ⚠️ 임시 시안 값 — 시안 `Dialog/Resource/Dialog`(Platform=Web) 가 디자인 시스템에 등록되면 맞춘다(결정 기록 0008).
  * 화면 좌우 20 · 휴대폰보다 넓은 화면(sm 이상)에서는 시안 화면 폭 393 안의 대화창 폭(353)을 넘지 않고 가운데 · 모서리 12 ·바탕 `Surface/Elevated/Primary`(= white). 뒤 딤은 `Effect/Dimmer/Primary`(= gray-900 52%) 에 투명도 43.
- * 글 칸: 안쪽 20 · 사이 6 · 제목 `Headline 1/Bold` gray-900 · 설명 `Body 2/Normal - Regular` gray-700 61%.
+ * 글 칸: 안쪽 20 · 사이 6 · 제목 `Headline 1/Bold` gray-900 · 설명 `Body 2/Normal - Regular` gray-700 61%. 설명이 없는 시안(제목만, 2439:7974)은 `description={null}`.
  * 버튼 칸: 좌우 20 · 아래 12 · 오른쪽 정렬 · 사이 24 — `TextButton` 을 `actions` 에 넣는다(시안 Assistive "취소" · Primary 동작).
  * 제목 · 설명 · 버튼은 자리가 정해진 칸이라 슬롯으로 받는다(C-59). 열림은 부모가 `open` · `onOpenChange` 로 쥔다(C-22).
  */
@@ -16,7 +16,8 @@ interface DialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: ReactNode;
-  description: ReactNode;
+  /** 설명이 없는 창이면 null */
+  description: ReactNode | null;
   actions: ReactNode;
   /** 밖에서 자리를 잡을 때만 (C-60) */
   className?: string;
@@ -38,7 +39,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      aria-describedby={descriptionId}
+      aria-describedby={description === null ? undefined : descriptionId}
       onCancel={handleCancel}
       onClose={handleClose}
       className={cn(
@@ -52,12 +53,14 @@ export function Dialog({
         <h2 id={titleId} className="typo-headline-1-bold text-gray-900">
           {title}
         </h2>
-        <p
-          id={descriptionId}
-          className="typo-body-2-normal-regular text-gray-700/61"
-        >
-          {description}
-        </p>
+        {description !== null && (
+          <p
+            id={descriptionId}
+            className="typo-body-2-normal-regular text-gray-700/61"
+          >
+            {description}
+          </p>
+        )}
       </div>
       <div className="flex justify-end gap-24 px-20 pb-12">{actions}</div>
     </dialog>

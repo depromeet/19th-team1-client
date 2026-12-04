@@ -8,7 +8,7 @@ import { TextButton } from '@/components/text-button/TextButton';
 
 interface DialogExampleProps {
   title: string;
-  description: string;
+  description: string | null;
   action: string;
   actionColor: 'primary' | 'negative';
 }
@@ -92,5 +92,15 @@ export const Withdraw: Story = {
       '철회하면 새 링크 저장과 챗봇 질문을 쓸 수 없어요. 담아둔 정보와 대화는 그대로 볼 수 있어요. 다시 동의하면 바로 이전처럼 쓸 수 있어요.',
     action: '철회하기',
     actionColor: 'negative',
+  },
+};
+
+/** 시안 외부 AI 전송 동의 필요 안내(COMMON-03, 2439:7974) — 설명 없이 제목만 */
+export const ConsentRequired: Story = {
+  args: {
+    title: '외부 AI 전송 동의가 필요해요.',
+    description: null,
+    action: '다시 동의하기',
+    actionColor: 'primary',
   },
 };
