@@ -14,9 +14,19 @@ import {
   type FakeChatState,
 } from '@/features/chat/fake-chat-server';
 import { MAX_QUESTION_LENGTH } from '@/features/chat/utils';
+import { ROUTES } from '@/lib/routes';
 import { createQueryWrapper } from '@/test-utils/query-wrapper';
 
 let fake = createFakeChatServer();
+
+const routerPush = vi.fn<(href: string) => void>();
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: routerPush }),
+}));
+
+/** 가짜 서버의 기본 닉네임으로 인사한다 (CHAT-05) */
+const GREETING = `하나님 ${CHAT_COPY.greeting}`;
 
 function renderScreen(initial: Partial<FakeChatState> = {}) {
   fake = createFakeChatServer(initial);
@@ -52,15 +62,16 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  routerPush.mockReset();
   vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
 describe('첫 진입 (CHAT-05)', () => {
-  it('대화가 비었고 저장물이 있으면 인사를 보이고 보낼 수 있다', async () => {
+  it('대화가 비었고 저장물이 있으면 내 정보의 닉네임으로 인사하고 보낼 수 있다', async () => {
     renderScreen();
-    expect(await screen.findByText(CHAT_COPY.greeting)).toBeInTheDocument();
+    expect(await screen.findByText(GREETING)).toBeInTheDocument();
     expect(sendButton()).toBeEnabled();
   });
 
@@ -226,6 +237,25 @@ describe('답변 (CHAT-02)', () => {
     expect(screen.getByText(CHAT_COPY.deletedItem).closest('a')).toBeNull();
     expect(screen.getByText(CHAT_COPY.processingNotice)).toBeInTheDocument();
   });
+
+  it('관련 저장물을 누르면 그 저장물의 원문 열기(S-4)를 채팅에서 연 것으로 보낸다', async () => {
+    const { user } = renderScreen({
+      messages: [
+        question,
+        buildMessage({
+          id: 2,
+          content: '**찾았어요.**',
+          references: [buildReference({ savedItemId: 9, title: '쓴 것' })],
+        }),
+      ],
+    });
+    const link = await screen.findByRole('link', { name: /쓴 것/ });
+    // jsdom 은 새 탭 이동을 하지 못한다 — 이동만 막고 누른 일은 그대로 둔다
+    link.addEventListener('click', (event) => event.preventDefault());
+    await user.click(link);
+
+    await waitFor(() => expect(fake.state.opens).toEqual(['9 CHAT']));
+  });
 });
 
 describe('⋯ 메뉴 (CHAT-07)', () => {
@@ -249,7 +279,7 @@ describe('⋯ 메뉴 (CHAT-07)', () => {
       within(dialog).getByRole('button', { name: CHAT_COPY.startNewChat }),
     );
 
-    expect(await screen.findByText(CHAT_COPY.greeting)).toBeInTheDocument();
+    expect(await screen.findByText(GREETING)).toBeInTheDocument();
     expect(fake.state.calls).toContain('POST /api/v1/chats');
   });
 
@@ -268,5 +298,87 @@ describe('⋯ 메뉴 (CHAT-07)', () => {
         screen.getByRole('button', { name: CHAT_COPY.startNewChat }),
       ).toBeDisabled(),
     );
+  });
+});
+
+describe('동의 철회 (COMMON-03)', () => {
+  const failedAnswer = buildMessage({
+    id: 2,
+    status: 'FAILED',
+    failCode: 'ERROR',
+    retryable: true,
+    content: '',
+  });
+
+  it('철회했으면 이전 대화는 보이고, 입력창은 꺼지고 칸 문구가 바뀌며, [다시 동의하기]는 개인정보 및 데이터 관리로 간다', async () => {
+    const { user } = renderScreen({
+      messages: [question, buildMessage({ id: 2, content: '**찾았어요.**' })],
+      myInfo: { nickname: '하나', aiTransferAgreed: false },
+    });
+
+    expect(
+      await screen.findByText(CHAT_COPY.consentWithdrawnNotice),
+    ).toBeInTheDocument();
+    expect(screen.getByText('회의록 템플릿')).toBeInTheDocument();
+    expect(
+      screen.getByRole('textbox', {
+        name: CHAT_COPY.consentWithdrawnPlaceholder,
+      }),
+    ).toBeDisabled();
+    expect(sendButton()).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: CHAT_COPY.reagree }));
+    expect(routerPush).toHaveBeenCalledWith(ROUTES.mypagePrivacy);
+  });
+
+  it('철회 중에 [다시 시도하기]를 누르면 다시 묻지 않고 안내 창을 띄운다', async () => {
+    const { user } = renderScreen({
+      messages: [question, failedAnswer],
+      myInfo: { nickname: '하나', aiTransferAgreed: false },
+    });
+    await screen.findByText(CHAT_COPY.consentWithdrawnNotice);
+    await user.click(screen.getByRole('button', { name: CHAT_COPY.retry }));
+
+    const dialog = screen.getByRole('dialog', {
+      name: CHAT_COPY.consentRequiredTitle,
+    });
+    expect(fake.state.calls.some((call) => call.endsWith('/retry'))).toBe(
+      false,
+    );
+    await user.click(
+      within(dialog).getByRole('button', { name: CHAT_COPY.reagree }),
+    );
+    expect(routerPush).toHaveBeenCalledWith(ROUTES.mypagePrivacy);
+  });
+
+  it('다른 곳에서 철회해 다시 묻기가 403 이면 실패 토스트 대신 철회 화면으로 바뀐다', async () => {
+    const { user } = renderScreen({ messages: [question, failedAnswer] });
+    const retryButton = await screen.findByRole('button', {
+      name: CHAT_COPY.retry,
+    });
+    fake.state.myInfo = { nickname: '하나', aiTransferAgreed: false };
+    await user.click(retryButton);
+
+    expect(
+      await screen.findByText(CHAT_COPY.consentWithdrawnNotice),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(CHAT_COPY.tryAgainLater)).not.toBeInTheDocument();
+  });
+
+  it('403 이 철회가 아니라 필수 약관 동의 남음이면 철회 화면 없이 실패 토스트를 띄운다', async () => {
+    const { user } = renderScreen({
+      messages: [question, failedAnswer],
+      termsRequired: true,
+    });
+    await user.click(
+      await screen.findByRole('button', { name: CHAT_COPY.retry }),
+    );
+
+    expect(
+      await screen.findByText(CHAT_COPY.tryAgainLater),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(CHAT_COPY.consentWithdrawnNotice),
+    ).not.toBeInTheDocument();
   });
 });

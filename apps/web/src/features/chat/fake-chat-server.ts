@@ -1,12 +1,14 @@
+import { type MyInfo, myInfoSchema } from '@/features/auth/api/my-info';
 import type { ChatMessage } from '@/features/chat/api/chat-message.schema';
 import {
   buildDailyLimit,
   buildMessage,
   buildReference,
 } from '@/features/chat/chat-test-data';
-import { findGeneratingMessage } from '@/features/chat/utils';
+import { findGeneratingMessage, lastMessageId } from '@/features/chat/utils';
 
-// 테스트용 가짜 채팅 서버 — 서버 「API 스펙 — 채팅 (초안)」 3절 상세와 6절 흐름만 흉내 낸다.
+// 테스트용 가짜 채팅 서버 — 서버 「API 스펙 — 채팅 (초안)」 3절 상세와 6절 흐름, 관련 저장물의 원문 열기(컬렉션 S-4),
+// 채팅이 쓰는 내 정보(인증 A-5 닉네임 · 동의 상태)만 흉내 낸다.
 // 경로는 스펙 문서를 보고 따로 적는다(`CHAT_API` 를 쓰지 않음) — 웹 쪽 경로 오타를 잡으려고.
 // `fetch` 자리에 넣으면 실제 `@/lib/api` 클라이언트(봉투 · 204 · 에러 코드 해석)를 그대로 지난다.
 
@@ -27,6 +29,12 @@ export interface FakeChatState {
   dropNextPoll: boolean;
   /** 받은 요청 `METHOD /경로` */
   calls: string[];
+  /** 받은 원문 열기(S-4) `저장물 id 누른 곳` */
+  opens: string[];
+  /** 내 정보(A-5) — 동의를 철회했으면 질문 · 다시 묻기가 403 이다 */
+  myInfo: Pick<MyInfo, 'nickname' | 'aiTransferAgreed'>;
+  /** 필수 약관 동의가 남았다 — 철회가 아니어도 질문 · 다시 묻기가 같은 403 이다 */
+  termsRequired: boolean;
 }
 
 export const FAKE_DAILY_LIMIT = 30;
@@ -74,6 +82,9 @@ export function createFakeChatServer(initial: Partial<FakeChatState> = {}) {
     dropNextSend: null,
     dropNextPoll: false,
     calls: [],
+    opens: [],
+    myInfo: { nickname: '하나', aiTransferAgreed: true },
+    termsRequired: false,
     ...initial,
   };
   let nextId = Math.max(0, ...state.messages.map((item) => item.id)) + 1;
@@ -103,7 +114,22 @@ export function createFakeChatServer(initial: Partial<FakeChatState> = {}) {
     });
   }
 
+  function getMyInfo() {
+    return json(200, {
+      data: myInfoSchema.parse({
+        memberId: 1,
+        loginProvider: 'KAKAO',
+        email: null,
+        joinedAt: '2026-12-01T00:00:00Z',
+        termsAgreementRequired: state.termsRequired,
+        ...state.myInfo,
+      }),
+    });
+  }
+
   function sendQuestion(body: unknown) {
+    if (!state.myInfo.aiTransferAgreed || state.termsRequired)
+      return error(403, 'AUTH_TERMS_AGREEMENT_REQUIRED');
     if (findGeneratingMessage(state.messages))
       return error(409, 'CHAT_ANSWER_IN_PROGRESS');
     if (!state.hasSavedItems) return error(409, 'CHAT_NO_SAVED_ITEM');
@@ -145,9 +171,14 @@ export function createFakeChatServer(initial: Partial<FakeChatState> = {}) {
   }
 
   function retryAnswer(id: string | undefined) {
+    if (!state.myInfo.aiTransferAgreed || state.termsRequired)
+      return error(403, 'AUTH_TERMS_AGREEMENT_REQUIRED');
     const target = findMessage(id);
     if (target === undefined) return error(404, 'CHAT_MESSAGE_NOT_FOUND');
-    if (state.messages.at(-1)?.id !== target.id || target.failCode !== 'ERROR')
+    if (
+      lastMessageId(state.messages) !== target.id ||
+      target.failCode !== 'ERROR'
+    )
       return error(409, 'CHAT_RETRY_NOT_ALLOWED');
     const message: ChatMessage = {
       ...target,
@@ -194,12 +225,20 @@ export function createFakeChatServer(initial: Partial<FakeChatState> = {}) {
     return json(204, null);
   }
 
+  function openItem(id: string | undefined, body: unknown) {
+    if (typeof body !== 'object' || body === null || !('entryPath' in body))
+      return error(400, 'INVALID_INPUT');
+    state.opens.push(`${id} ${String(body.entryPath)}`);
+    return json(204, null);
+  }
+
   function handle(method: string, path: string, body: unknown) {
     state.calls.push(`${method} ${path}`);
     const retry = /^\/api\/v1\/chats\/current\/messages\/(\d+)\/retry$/.exec(
       path,
     );
     const message = /^\/api\/v1\/chats\/current\/messages\/(\d+)$/.exec(path);
+    const open = /^\/api\/v1\/items\/(\d+)\/open$/.exec(path);
 
     if (method === 'GET' && path === '/api/v1/chats/current') return getChat();
     if (method === 'POST' && path === '/api/v1/chats/current/messages')
@@ -207,15 +246,19 @@ export function createFakeChatServer(initial: Partial<FakeChatState> = {}) {
     if (method === 'POST' && retry) return retryAnswer(retry[1]);
     if (method === 'GET' && message) return getMessage(message[1]);
     if (method === 'POST' && path === '/api/v1/chats') return startNewChat();
+    if (method === 'POST' && open) return openItem(open[1], body);
+    if (method === 'GET' && path === '/api/v1/members/me') return getMyInfo();
     return error(404, 'NOT_FOUND');
   }
 
   const fetch: typeof globalThis.fetch = (input, init) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
+    const rawBody = init === undefined ? undefined : init.body;
     const body: unknown =
-      typeof init?.body === 'string' ? JSON.parse(init.body) : undefined;
+      typeof rawBody === 'string' ? JSON.parse(rawBody) : undefined;
+    const method = init === undefined ? 'GET' : (init.method ?? 'GET');
     try {
-      return Promise.resolve(handle(init?.method ?? 'GET', url.pathname, body));
+      return Promise.resolve(handle(method, url.pathname, body));
     } catch (cause) {
       return Promise.reject(
         cause instanceof Error ? cause : new Error(String(cause)),

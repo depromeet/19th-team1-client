@@ -17,12 +17,20 @@ import {
   getMessageSchema,
   type MessageResult,
 } from '@/features/chat/api/get-message.schema';
+import {
+  CHAT_ENTRY_PATH,
+  openItemSchema,
+} from '@/features/chat/api/open-item.schema';
 import { retryMessageSchema } from '@/features/chat/api/retry-message.schema';
 import {
   sendMessageSchema,
   type SendMessageResult,
 } from '@/features/chat/api/send-message.schema';
-import { flattenMessages, hasQuestionAfter } from '@/features/chat/utils';
+import {
+  flattenMessages,
+  hasQuestionAfter,
+  lastMessageId,
+} from '@/features/chat/utils';
 import { ApiError } from '@/lib/api/api-error';
 import { api } from '@/lib/api/client';
 
@@ -33,6 +41,11 @@ export const CHAT_API = {
   message: (messageId: number) => `/chats/current/messages/${messageId}`,
   retry: (messageId: number) => `/chats/current/messages/${messageId}/retry`,
   newChat: '/chats',
+} as const;
+
+// 서버 「API 스펙 — 컬렉션」 S-4. 채팅에서 관련 저장물을 누르면 채팅 API 가 아니라 이것을 부른다 (채팅 스펙 4절)
+export const ITEM_API = {
+  open: (itemId: number) => `/items/${itemId}/open`,
 } as const;
 
 /** 한 번에 받을 메시지 수 — 서버 기본값과 같다 (최대 100) */
@@ -71,8 +84,9 @@ function updateLatestPage(
   update: (page: CurrentChatPage) => CurrentChatPage,
 ) {
   queryClient.setQueryData<ChatData>(chatKeys.current(), (data) => {
-    const [latest, ...older] = data?.pages ?? [];
-    if (data === undefined || latest === undefined) return data;
+    if (data === undefined) return data;
+    const [latest, ...older] = data.pages;
+    if (latest === undefined) return data;
     return { ...data, pages: [update(latest), ...older] };
   });
 }
@@ -102,16 +116,16 @@ function refetchChat(queryClient: QueryClient) {
 }
 
 function cachedMessages(queryClient: QueryClient) {
-  return flattenMessages(
-    queryClient.getQueryData<ChatData>(chatKeys.current())?.pages ?? [],
-  );
+  const data = queryClient.getQueryData<ChatData>(chatKeys.current());
+  return data === undefined ? [] : flattenMessages(data.pages);
 }
 
 /** C-3 을 몇 번 불렀나(성공 + 실패) */
 function pollAttempts(
   state: { dataUpdateCount: number; errorUpdateCount: number } | undefined,
 ) {
-  return (state?.dataUpdateCount ?? 0) + (state?.errorUpdateCount ?? 0);
+  if (state === undefined) return 0;
+  return state.dataUpdateCount + state.errorUpdateCount;
 }
 
 // ── 조회 ─────────────────────────────────────────────
@@ -126,8 +140,10 @@ export function useCurrentChat() {
         signal,
       }),
     initialPageParam: LATEST_PAGE,
-    getNextPageParam: (page) =>
-      page.hasMore ? (page.messages[0]?.id ?? null) : null,
+    getNextPageParam: (page) => {
+      const [oldest] = page.messages;
+      return page.hasMore && oldest !== undefined ? oldest.id : null;
+    },
   });
 }
 
@@ -214,7 +230,7 @@ export function useSendQuestion() {
   return useMutation({
     mutationFn: async (content: string, { client }): Promise<SendOutcome> => {
       const question = content.trim();
-      const lastIdBefore = cachedMessages(client).at(-1)?.id ?? null;
+      const lastIdBefore = lastMessageId(cachedMessages(client));
       try {
         const result = await api.post(CHAT_API.messages, sendMessageSchema, {
           body: { content: question },
@@ -283,5 +299,19 @@ export function useStartNewChat() {
     },
     // 409(답변을 만드는 중)면 화면이 모르는 답변이 있다 — 다시 받아 맞춘다
     onError: () => refetchChat(queryClient),
+  });
+}
+
+/**
+ * S-4 원문 열기 (204). 관련 저장물을 새 탭으로 연 뒤 보내 저장물을 확인으로 바꾼다 (CHAT-02 · INSIGHT-02).
+ * 실패해도 원문은 이미 열려 있어 화면에 알리지 않는다 — 드물게 확인으로 바뀌지 않을 수 있다 (스펙 S-4 · PRD 4-3 제약)
+ */
+export function useOpenOriginal() {
+  return useMutation({
+    mutationFn: (savedItemId: number) =>
+      api.post(ITEM_API.open(savedItemId), openItemSchema, {
+        body: { entryPath: CHAT_ENTRY_PATH },
+        keepalive: true,
+      }),
   });
 }

@@ -17,7 +17,13 @@ const field = () =>
 function renderComposer() {
   const onSend = vi.fn<(question: string) => void>();
   const user = userEvent.setup();
-  render(<ChatComposer disabled={false} onSend={onSend} />);
+  render(
+    <ChatComposer
+      disabled={false}
+      placeholder={CHAT_COPY.placeholder}
+      onSend={onSend}
+    />,
+  );
   return { user, onSend };
 }
 

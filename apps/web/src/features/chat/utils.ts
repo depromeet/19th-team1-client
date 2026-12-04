@@ -3,6 +3,7 @@ import type {
   Reference,
 } from '@/features/chat/api/chat-message.schema';
 import type { CurrentChatPage } from '@/features/chat/api/get-current-chat.schema';
+import { ApiError } from '@/lib/api/api-error';
 
 // ── 질문 ─────────────────────────────────────────────
 
@@ -13,6 +14,16 @@ export const MAX_QUESTION_LENGTH = 500;
 export function isSendableQuestion(text: string) {
   const { length } = text.trim();
   return length > 0 && length <= MAX_QUESTION_LENGTH;
+}
+
+/**
+ * 동의가 없어 막힌 질문 · 다시 묻기인가 — C-2 · C-4 의 403 `AUTH_TERMS_AGREEMENT_REQUIRED`.
+ * 철회 전용 코드는 없다. 철회인지는 내 정보(A-5)의 `aiTransferAgreed` 로 다시 확인한다 (서버 답변 12/4)
+ */
+export function isConsentRequiredError(error: unknown) {
+  return (
+    error instanceof ApiError && error.code === 'AUTH_TERMS_AGREEMENT_REQUIRED'
+  );
 }
 
 // ── 대화 ─────────────────────────────────────────────
@@ -26,6 +37,12 @@ export function flattenMessages(pages: readonly CurrentChatPage[]) {
 }
 
 /** 기다리는 답변 — 서버는 만드는 중인 답변을 하나만 둔다(C-2 `CHAT_ANSWER_IN_PROGRESS`) */
+/** 마지막 메시지의 id — 대화가 비었으면 null */
+export function lastMessageId(messages: readonly ChatMessage[]) {
+  const last = messages.at(-1);
+  return last === undefined ? null : last.id;
+}
+
 export function findGeneratingMessage(messages: readonly ChatMessage[]) {
   return messages.find((message) => message.status === 'GENERATING') ?? null;
 }
@@ -61,7 +78,7 @@ export function canRetryAnswer(
   message: ChatMessage,
   messages: readonly ChatMessage[],
 ) {
-  return message.retryable && messages.at(-1)?.id === message.id;
+  return message.retryable && lastMessageId(messages) === message.id;
 }
 
 /**
@@ -75,7 +92,8 @@ export function shouldShowProcessingNotice(
   const last = messages.at(-1);
   return (
     page.hasProcessingItems &&
-    last?.role === 'ASSISTANT' &&
+    last !== undefined &&
+    last.role === 'ASSISTANT' &&
     last.status === 'DONE'
   );
 }
@@ -169,11 +187,12 @@ export function parseAnswerContent(content: string): AnswerBlock[] {
     }
     if (line.startsWith(LIST_ITEM_PREFIX)) {
       const item = parseInline(line.slice(LIST_ITEM_PREFIX.length));
-      if (last?.kind === 'list') last.items.push(item);
+      if (last !== undefined && last.kind === 'list') last.items.push(item);
       else blocks.push({ kind: 'list', items: [item] });
       continue;
     }
-    if (last?.kind === 'paragraph') last.lines.push(parseInline(line));
+    if (last !== undefined && last.kind === 'paragraph')
+      last.lines.push(parseInline(line));
     else blocks.push({ kind: 'paragraph', lines: [parseInline(line)] });
   }
   return blocks.filter(
