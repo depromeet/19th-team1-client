@@ -49,7 +49,10 @@ export function groupOf(name: string) {
 
 /** 디자이너가 Figma 에 적은 웹 이름(`var(--color-gray-50)`)을 쓰고, 없으면 이름에서 만든다 */
 export function cssName(variable: FigmaVariable) {
-  const match = variable.codeSyntax?.WEB?.match(/^var\((--[\w-]+)\)$/);
+  const webName =
+    variable.codeSyntax === undefined ? undefined : variable.codeSyntax.WEB;
+  if (webName === undefined) return `--${slug(variable.name)}`;
+  const match = webName.match(/^var\((--[\w-]+)\)$/);
   return match ? match[1] : `--${slug(variable.name)}`;
 }
 
@@ -103,8 +106,7 @@ export function shadowLayers(style: FigmaEffectStyle, withSpread: boolean) {
 }
 
 function shadowLayer(effect: FigmaEffect, withSpread: boolean) {
-  const x = effect.offset?.x ?? 0;
-  const y = effect.offset?.y ?? 0;
+  const { x, y } = effect.offset ?? { x: 0, y: 0 };
   const spread = withSpread ? ` ${effect.spread ?? 0}px` : '';
   return `${x}px ${y}px ${effect.radius}px${spread} ${effect.color ?? 'transparent'}`;
 }

@@ -46,7 +46,7 @@ export function Tab({
   ...props
 }: TabProps) {
   const tabs = useTabsContext();
-  const isSelected = tabs?.value === value;
+  const isSelected = tabs !== null && tabs.value === value;
 
   return (
     <button
@@ -63,11 +63,11 @@ export function Tab({
         className,
       )}
       onClick={(event) => {
-        onClick?.(event);
-        tabs?.onValueChange(value);
+        if (onClick !== undefined) onClick(event);
+        if (tabs !== null) tabs.onValueChange(value);
       }}
       onKeyDown={(event) => {
-        onKeyDown?.(event);
+        if (onKeyDown !== undefined) onKeyDown(event);
         handleArrowKey(event);
       }}
       {...props}

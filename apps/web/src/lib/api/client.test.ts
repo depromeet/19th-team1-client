@@ -23,6 +23,17 @@ async function captureError(promise: Promise<unknown>) {
   throw new Error('실패해야 하는데 성공했다');
 }
 
+/** fetch 에 넘긴 취소 신호가 울리면 그 이유로 실패시킨다 */
+function rejectOnAbort(
+  init: RequestInit | undefined,
+  reject: (reason: unknown) => void,
+) {
+  const signal = init === undefined ? undefined : init.signal;
+  if (signal === undefined || signal === null)
+    throw new Error('취소 신호 없이 불렀다');
+  signal.addEventListener('abort', () => reject(signal.reason));
+}
+
 beforeEach(() => {
   vi.stubEnv('API_URL', 'https://api.test');
   vi.stubGlobal('fetch', fetchMock);
@@ -54,8 +65,10 @@ describe('api', () => {
       query: { page: 1, tag: ['a', 'b'], keyword: undefined },
     });
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
       `${window.location.origin}/api/v1/items?page=1&tag=a&tag=b`,
+      expect.anything(),
     );
   });
 
@@ -95,7 +108,7 @@ describe('api', () => {
     const error = await captureError(api.get('/items/1', itemSchema));
 
     expect(error).toMatchObject({ kind: 'validation', status: 200 });
-    expect(log.mock.calls[0]?.[0]).toContain('title');
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('title'));
     log.mockRestore();
   });
 
@@ -112,9 +125,7 @@ describe('api', () => {
     fetchMock.mockImplementationOnce(
       (_url, init) =>
         new Promise((_resolve, reject) => {
-          init?.signal?.addEventListener('abort', () =>
-            reject(init.signal?.reason),
-          );
+          rejectOnAbort(init, reject);
         }),
     );
 
@@ -169,9 +180,7 @@ describe('api', () => {
     fetchMock.mockImplementation(
       (_url, init) =>
         new Promise((resolve, reject) => {
-          init?.signal?.addEventListener('abort', () =>
-            reject(init.signal?.reason),
-          );
+          rejectOnAbort(init, reject);
           setTimeout(() => resolve(respond(200, { data: null })), 0);
         }),
     );

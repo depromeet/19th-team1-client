@@ -121,7 +121,8 @@ describe('toPreview', () => {
     });
 
     const spacing = preview.scales.find((s) => s.group === 'spacing');
-    expect(spacing?.items.map((i) => i.value)).toEqual(['2px']);
+    if (spacing === undefined) throw new Error('spacing 묶음이 없다');
+    expect(spacing.items.map((i) => i.value)).toEqual(['2px']);
   });
 
   it('drop-shadow 는 겹마다 drop-shadow() 로 나눠 그린다', () => {
