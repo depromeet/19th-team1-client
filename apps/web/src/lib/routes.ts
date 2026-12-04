@@ -6,6 +6,8 @@ export const ROUTES = {
   collection: '/collection',
   import: '/import',
   login: '/login',
+  // 첫 로그인 뒤 가입 동의 — 스플래시 · 온보딩은 시안이 비어 경로를 두지 않는다
+  signupConsent: '/signup/consent',
   mypage: '/mypage',
   mypageAccount: '/mypage/account',
   mypagePrivacy: '/mypage/privacy',
