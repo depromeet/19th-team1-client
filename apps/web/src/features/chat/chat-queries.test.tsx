@@ -31,11 +31,14 @@ function useChatFlow() {
   const chat = useCurrentChat();
   const messages = chat.data ? flattenMessages(chat.data.pages) : [];
   const waiting = findGeneratingMessage(messages);
-  useAnswerPolling(waiting?.id ?? null);
+  useAnswerPolling(waiting === null ? null : waiting.id);
+  const latest = chat.data === undefined ? undefined : chat.data.pages[0];
   return {
     chat,
     messages,
-    dailyLimit: chat.data?.pages[0]?.dailyLimit ?? null,
+    /** 첫 쪽(가장 최근) — 아직 못 받았으면 null */
+    latest: latest ?? null,
+    dailyLimit: latest === undefined ? null : latest.dailyLimit,
     send: useSendQuestion(),
     retry: useRetryAnswer(),
     startNewChat: useStartNewChat(),
@@ -83,8 +86,10 @@ describe('채팅 쿼리 훅', () => {
         'ASSISTANT:GENERATING',
       ]),
     );
-    expect(result.current.messages[0]?.content).toBe('회의록 템플릿 있었지?');
-    expect(result.current.dailyLimit?.used).toBe(1);
+    expect(result.current.messages[0]).toMatchObject({
+      content: '회의록 템플릿 있었지?',
+    });
+    expect(result.current.dailyLimit).toMatchObject({ used: 1 });
 
     await act(() => vi.advanceTimersByTimeAsync(ANSWER_POLL_INTERVAL_MS));
     await waitFor(() =>
@@ -93,7 +98,9 @@ describe('채팅 쿼리 훅', () => {
         'ASSISTANT:DONE',
       ]),
     );
-    expect(result.current.messages[1]?.references).toHaveLength(1);
+    expect(result.current.messages[1]).toMatchObject({
+      references: [expect.anything()],
+    });
 
     // 끝난 뒤에는 더 부르지 않는다
     const polls = count('GET /api/v1/chats/current/messages/2');
@@ -241,17 +248,19 @@ describe('채팅 쿼리 훅', () => {
 
     act(() => result.current.send.mutate('질문'));
     await waitFor(() =>
-      expect(result.current.messages.at(-1)?.status).toBe('GENERATING'),
+      expect(result.current.messages.at(-1)).toMatchObject({
+        status: 'GENERATING',
+      }),
     );
-    expect(result.current.chat.data?.pages[0]?.hasProcessingItems).toBe(true);
+    expect(result.current.latest).toMatchObject({ hasProcessingItems: true });
 
     // 답변을 기다리는 사이 정리가 끝났다
     fake.state.hasProcessingItems = false;
     await act(() => vi.advanceTimersByTimeAsync(ANSWER_POLL_INTERVAL_MS));
     await waitFor(() =>
-      expect(result.current.messages.at(-1)?.status).toBe('DONE'),
+      expect(result.current.messages.at(-1)).toMatchObject({ status: 'DONE' }),
     );
-    expect(result.current.chat.data?.pages[0]?.hasProcessingItems).toBe(false);
+    expect(result.current.latest).toMatchObject({ hasProcessingItems: false });
     expect(count('GET /api/v1/chats/current')).toBe(1);
   });
 
@@ -260,7 +269,9 @@ describe('채팅 쿼리 훅', () => {
 
     act(() => result.current.send.mutate('질문'));
     await waitFor(() =>
-      expect(result.current.messages.at(-1)?.status).toBe('GENERATING'),
+      expect(result.current.messages.at(-1)).toMatchObject({
+        status: 'GENERATING',
+      }),
     );
     for (
       let elapsed = 0;
@@ -287,6 +298,6 @@ describe('채팅 쿼리 훅', () => {
 
     act(() => result.current.startNewChat.mutate());
     await waitFor(() => expect(result.current.messages).toEqual([]));
-    expect(result.current.chat.data?.pages[0]?.chatId).toBeNull();
+    expect(result.current.latest).toMatchObject({ chatId: null });
   });
 });

@@ -49,9 +49,11 @@ export function ChatMessageList({
   const heightBeforeOlderRef = useRef<number | null>(null);
 
   const last = messages.at(-1);
-  const firstId = messages[0]?.id ?? null;
+  const [first] = messages;
+  const firstId = first === undefined ? null : first.id;
+  const lastId = last === undefined ? null : last.id;
   // 새 말이 붙거나 마지막 답변의 상태가 바뀌면 맨 아래로 간다
-  const tailKey = `${last?.id ?? ''}:${last?.status ?? ''}:${unsentQuestion ?? ''}`;
+  const tailKey = `${lastId ?? ''}:${last === undefined ? '' : last.status}:${unsentQuestion ?? ''}`;
   const { hasMore, isFetching, onLoad } = older;
 
   // 스크롤은 화면(DOM) 일이라 효과에서 한다 (C-18)
@@ -76,7 +78,7 @@ export function ChatMessageList({
     if (!scroll || !top || !hasMore || isFetching) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
+        if (entry === undefined || !entry.isIntersecting) return;
         heightBeforeOlderRef.current = scroll.scrollHeight;
         onLoad();
       },
@@ -104,7 +106,7 @@ export function ChatMessageList({
                   message={message}
                   canRetry={canRetryAnswer(message, messages)}
                   showProcessingNotice={
-                    showProcessingNotice && message.id === last?.id
+                    showProcessingNotice && message.id === lastId
                   }
                   onRetry={onRetry}
                 />

@@ -123,7 +123,7 @@ describe('대화 상태 판단', () => {
 
   it('답변을 기다리는 동안에는 보내기 · 새 대화를 막는다', () => {
     const messages = [question, generating];
-    expect(findGeneratingMessage(messages)?.id).toBe(2);
+    expect(findGeneratingMessage(messages)).toMatchObject({ id: 2 });
     expect(canSendQuestion({ hasSavedItems: true }, messages)).toBe(false);
     expect(canStartNewChat(messages)).toBe(false);
   });

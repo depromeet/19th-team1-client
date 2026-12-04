@@ -78,7 +78,8 @@ export function ChatMenu({
     const handlePointerDown = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&
-        !containerRef.current?.contains(event.target)
+        (containerRef.current === null ||
+          !containerRef.current.contains(event.target))
       )
         setIsMenuOpen(false);
     };
